@@ -256,16 +256,16 @@ const fan = data.heroFan.map((item) => ({
   .fan {
     position: absolute;
     inset: 0;
-    transform-origin: 50% calc(100% + 1300px);
+    transform-origin: 50% calc(100% + 960px);
     transition: transform 0.7s var(--ease-out);
   }
 
   .fan__item {
-    --pivot: clamp(700px, 90vw, 1300px);
+    --pivot: clamp(520px, 66vw, 960px);
     position: absolute;
     left: 50%;
     bottom: -30px;
-    height: calc(clamp(220px, 24vw, 380px) * var(--h));
+    height: calc(clamp(230px, 26vw, 420px) * var(--h));
     transform-origin: 50% calc(100% + var(--pivot));
     transform: translateX(-50%) rotate(var(--a));
     transition: transform 0.45s var(--ease-out);
