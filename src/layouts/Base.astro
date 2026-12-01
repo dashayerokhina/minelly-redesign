@@ -30,5 +30,34 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   </head>
   <body>
     <slot />
+    <script>
+      // «Рідка» заливка кнопок: коло росте з точки, де курсор зайшов, і стягується туди, де вийшов.
+      const buttons = document.querySelectorAll<HTMLElement>('.btn--ink, .btn--yellow');
+
+      const place = (btn: HTMLElement, e: PointerEvent) => {
+        const r = btn.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        // діаметр, якого вистачить дотягнутися до найдальшого кута
+        const d = 2 * Math.hypot(Math.max(x, r.width - x), Math.max(y, r.height - y));
+        btn.style.setProperty('--x', `${x}px`);
+        btn.style.setProperty('--y', `${y}px`);
+        btn.style.setProperty('--d', `${Math.ceil(d)}px`);
+      };
+
+      buttons.forEach((btn) => {
+        btn.addEventListener('pointerenter', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          place(btn, e);
+          // кадр на те, щоб коло стало в точку входу ще до того, як почне рости
+          requestAnimationFrame(() => btn.classList.add('is-filled'));
+        });
+        btn.addEventListener('pointerleave', (e) => {
+          if (e.pointerType !== 'mouse') return;
+          place(btn, e);
+          btn.classList.remove('is-filled');
+        });
+      });
+    </script>
   </body>
 </html>
