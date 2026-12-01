@@ -1,0 +1,85 @@
+---
+import { shop } from '../lib/shop';
+
+const facts = [
+  'Повний цикл — від зеленого зерна до пачки',
+  '«Дріп-кава року» 2024 і 2025, премія «Вибір країни»',
+  'Ціни виробника, без націнки посередників',
+];
+---
+
+<section class="container section" id="about">
+  <div class="row">
+    <!-- TODO: фото виробництва в Гостомелі від клієнта -->
+    <div class="photo">Фото виробництва в Гостомелі: обсмажувальна лінія або команда</div>
+    <div class="text">
+      <h2 class="display h2">Кава з Гостомеля</h2>
+      <p>
+        З 2015 року ми самі закуповуємо зелене зерно, обсмажуємо, мелемо й фасуємо його під одним дахом. У 2022-му
+        під час окупації склад пограбували й частково спалили. Будівля вистояла — і ми відновили виробництво.
+      </p>
+      <p>
+        Сьогодні Minelly — український ветеранський бізнес. Частину дріпів випускаємо благодійними: кошти йдуть на
+        підтримку військових і порятунок тварин.
+      </p>
+      <ul class="facts">
+        {facts.map((fact) => <li>{fact}</li>)}
+      </ul>
+      <a href={shop('/pro-nas', 'about')} class="text-link">Більше про виробництво</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 48px;
+  }
+
+  .photo {
+    flex: 1 1 460px;
+    min-width: 0;
+    aspect-ratio: 5 / 4;
+    background: var(--sand);
+    border: 2px dashed #cdb89c;
+    border-radius: 32px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px;
+    text-align: center;
+    font-weight: 600;
+    color: #6b4a2f;
+  }
+
+  .text {
+    flex: 1 1 440px;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .text p {
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.6;
+  }
+
+  .facts {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    width: 100%;
+    border-top: 1.5px solid var(--line);
+  }
+
+  .facts li {
+    padding: 14px 0;
+    border-bottom: 1.5px solid var(--line);
+    font-weight: 600;
+  }
+</style>

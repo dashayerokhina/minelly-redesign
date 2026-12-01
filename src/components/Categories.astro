@@ -1,0 +1,138 @@
+---
+import { Image } from 'astro:assets';
+import data from '../data/products.json';
+import { shop, productImage } from '../lib/shop';
+---
+
+<section class="container section">
+  <h2 class="display h2 title">З чого почнемо?</h2>
+  <div class="grid">
+    {
+      data.categories.map((cat) => (
+        <a href={shop(cat.href, 'categories')} class="card">
+          <Image src={productImage(cat.image)} alt={cat.alt} widths={[280, 560]} sizes="(max-width: 720px) 90vw, 300px" class="card__img" />
+          <span class="card__row">
+            <span class="display card__name">{cat.name}</span>
+            <span class={`card__dot card__dot--${cat.tone}`} aria-hidden="true">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
+            </span>
+          </span>
+          <span class="card__note">{cat.note}</span>
+        </a>
+      ))
+    }
+  </div>
+</section>
+
+<style>
+  .section {
+    padding-top: 96px;
+  }
+
+  .title {
+    margin-bottom: 32px;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(150px, 100%), 1fr));
+    gap: 20px;
+  }
+
+  .card {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px 22px 24px;
+    border: 1.5px solid var(--line);
+    border-radius: 28px;
+    text-decoration: none;
+    color: var(--ink);
+    transition: border-color 0.25s, transform 0.35s var(--ease-out);
+  }
+
+  .card:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+    transform: translateY(-4px);
+  }
+
+  .card__img {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: contain;
+    transition: transform 0.5s var(--ease-out);
+  }
+
+  .card:hover .card__img {
+    transform: scale(1.05) rotate(-2deg);
+  }
+
+  .card__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+  }
+
+  .card__name {
+    font-size: 21px;
+  }
+
+  .card__dot {
+    width: 40px;
+    height: 40px;
+    flex: none;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--ink);
+    color: var(--milk);
+    transition: transform 0.3s var(--ease-out);
+  }
+
+  .card:hover .card__dot {
+    transform: translateX(4px);
+  }
+
+  .card__dot--yellow {
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .card__dot--blue {
+    background: var(--blue);
+  }
+
+  .card__note {
+    font-size: 15px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+
+  @media (max-width: 720px) {
+    .grid {
+      gap: 12px;
+    }
+
+    .card {
+      padding: 14px;
+      border-radius: 22px;
+      gap: 10px;
+    }
+
+    .card__name {
+      font-size: 16px;
+    }
+
+    .card__dot {
+      width: 32px;
+      height: 32px;
+    }
+
+    .card__note {
+      font-size: 13px;
+    }
+  }
+</style>

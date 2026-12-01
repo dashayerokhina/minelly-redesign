@@ -1,0 +1,168 @@
+{
+  "_note": "Ціни, яких немає на сайті клієнта, стоять як null — на сторінці показується «[ЦІНА]». Звірити перед запуском.",
+  "heroFan": [
+    {
+      "name": "Мелена «Тонка»",
+      "image": "tonka.png",
+      "angle": -27,
+      "scale": 0.95,
+      "href": "/melena-kava"
+    },
+    {
+      "name": "Дріп «Вишня»",
+      "image": "visnya.png",
+      "angle": -18,
+      "scale": 0.62,
+      "href": "/drip-kava-smakova"
+    },
+    {
+      "name": "Crema",
+      "image": "crema.png",
+      "angle": -9,
+      "scale": 0.96,
+      "href": "/kava-v-zernax"
+    },
+    {
+      "name": "Oro",
+      "image": "oro.png",
+      "angle": 0,
+      "scale": 1.08,
+      "href": "/kava-v-zernax"
+    },
+    {
+      "name": "Nero",
+      "image": "nero.png",
+      "angle": 9,
+      "scale": 1,
+      "href": "/kava-v-zernax"
+    },
+    {
+      "name": "MIX Декаф",
+      "image": "dekaf.png",
+      "angle": 18,
+      "scale": 0.7,
+      "href": "/drip-kava"
+    },
+    {
+      "name": "Дегустаційний бокс",
+      "image": "boks.png",
+      "angle": 27,
+      "scale": 0.92,
+      "href": "/drip-kava"
+    }
+  ],
+  "categories": [
+    {
+      "name": "Дріп-кава",
+      "image": "boks.png",
+      "alt": "Дегустаційний бокс дріп-кави",
+      "note": "Окремі дріпи, набори й подарункові бокси",
+      "href": "/drip-kava",
+      "tone": "yellow"
+    },
+    {
+      "name": "Зерно",
+      "image": "oro.png",
+      "alt": "Кава в зернах Oro",
+      "note": "Купажі Oro, Bruno, Crema, Nero і моносорти арабіки",
+      "href": "/kava-v-zernax",
+      "tone": "ink"
+    },
+    {
+      "name": "Мелена",
+      "image": "tonka.png",
+      "alt": "Мелена ароматизована кава «Тонка»",
+      "note": "Класична й ароматизована: тонка, кокос, кориця, ром",
+      "href": "/melena-kava",
+      "tone": "ink"
+    },
+    {
+      "name": "Specialty",
+      "image": "salvador.png",
+      "alt": "Кава specialty Сальвадор Morazan",
+      "note": "Відбірні лоти з невеликих ферм",
+      "href": "/catalog",
+      "tone": "blue"
+    }
+  ],
+  "blends": [
+    {
+      "name": "Oro",
+      "image": "oro.png",
+      "arabica": 90,
+      "origin": "Бразилія, Кенія, Коста-Ріка",
+      "description": "«Золотий бленд»: м’яка й ароматна, з легкою кислинкою та карамельним відтінком. У післясмаку — димка і стигла слива.",
+      "panel": "ink",
+      "price": 384,
+      "priceNote": "мелена, 250 г",
+      "href": "/kava-v-zernax"
+    },
+    {
+      "name": "Bruno",
+      "image": null,
+      "arabica": 70,
+      "origin": "Гватемала, Індія, Уганда, Колумбія",
+      "description": "[Опис смаку Bruno — уточнити в клієнта]",
+      "panel": "sand",
+      "price": null,
+      "priceNote": "250 г",
+      "href": "/kava-v-zernax"
+    },
+    {
+      "name": "Crema",
+      "image": "crema.png",
+      "arabica": 60,
+      "origin": "[Уточнити]",
+      "description": "М’який купаж з оксамитовим тілом — на щоранкову чашку з молоком чи без.",
+      "panel": "sky",
+      "price": null,
+      "priceNote": "250 г",
+      "href": "/kava-v-zernax"
+    },
+    {
+      "name": "Nero",
+      "image": "nero.png",
+      "arabica": 40,
+      "origin": "Бразилія, Індія, Уганда",
+      "description": "Найміцніший купаж лінійки: насичений, зі щільним смаком.",
+      "panel": "yellow",
+      "price": null,
+      "priceNote": "250 г",
+      "href": "/kava-v-zernax"
+    }
+  ],
+  "drips": [
+    {
+      "name": "Дріп-кава «Вишня»",
+      "image": "visnya.png",
+      "note": "100% арабіка середнього обсмаження",
+      "price": null,
+      "isNew": false,
+      "href": "/drip-kava-smakova"
+    },
+    {
+      "name": "Biscotti e Latte",
+      "image": "biskotti-boks.jpg",
+      "note": "Ароматизована дріп-кава, 10 шт",
+      "price": 339,
+      "isNew": true,
+      "href": "/drip-kava-smakova"
+    },
+    {
+      "name": "MIX Декаф",
+      "image": "dekaf.png",
+      "note": "14 дріпів, 7 смаків без кофеїну",
+      "price": 503,
+      "isNew": false,
+      "href": "/drip-kava"
+    },
+    {
+      "name": "Дегустаційний бокс",
+      "image": "boks.png",
+      "note": "8 дріпів, 8 різних смаків — на подарунок",
+      "price": null,
+      "isNew": false,
+      "href": "/drip-kava"
+    }
+  ]
+}

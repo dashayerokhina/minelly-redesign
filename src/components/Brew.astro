@@ -1,0 +1,91 @@
+---
+const steps = [
+  { title: 'Відкрийте й закріпіть', text: 'Відірвіть верх по лінії та розкладіть тримачі на краях чашки.' },
+  { title: 'Залийте гарячою водою', text: 'Тонкою цівкою, у кілька підходів, щоб кава встигала протекти.' },
+  { title: 'Зачекайте 3–4 хвилини', text: 'Зніміть дріп — і чашка готова. Кавоварка не знадобилась.' },
+];
+---
+
+<section class="brew" id="brew">
+  <div class="container brew__inner">
+    <div class="head">
+      <h2 class="display h2">Як заварити дріп</h2>
+      <p class="head__lead">Потрібні лише чашка й гаряча вода. Вдома, в офісі, в дорозі.</p>
+    </div>
+    <ol class="steps">
+      {
+        steps.map((step, i) => (
+          <li class="step">
+            <span class="display step__num">{i + 1}</span>
+            <h3 class="step__title">{step.title}</h3>
+            <p class="step__text">{step.text}</p>
+          </li>
+        ))
+      }
+    </ol>
+  </div>
+</section>
+
+<style>
+  .brew {
+    margin-top: 112px;
+    background: var(--ink);
+    color: var(--milk);
+  }
+
+  .brew__inner {
+    padding-block: 88px 96px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: end;
+    gap: 20px;
+  }
+
+  .head__lead {
+    margin: 0;
+    max-width: 380px;
+    font-size: 17px;
+    color: var(--ink-soft);
+  }
+
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: 40px 32px;
+  }
+
+  .step {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding-top: 24px;
+    border-top: 1.5px solid var(--ink-line);
+  }
+
+  .step__num {
+    font-size: 64px;
+    line-height: 1;
+    color: var(--yellow);
+  }
+
+  .step__title {
+    margin: 0;
+    font-size: 22px;
+  }
+
+  .step__text {
+    margin: 0;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+</style>

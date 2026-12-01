@@ -1,0 +1,119 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg';
+import { shop, PHONE, PHONE_LABEL } from '../lib/shop';
+
+const catalog = [
+  ['Дріп-кава', '/drip-kava'],
+  ['Смакові дріпи', '/drip-kava-smakova'],
+  ['Кава в зернах', '/kava-v-zernax'],
+  ['Мелена кава', '/melena-kava'],
+  ['Акції', '/akciyi'],
+];
+const buyers = [
+  ['Доставка та оплата', '/dostavka-i-oplata'],
+  ['Доставка в ЄС', '/dostavka-do-krayin-eu'],
+  ['Про нас', '/pro-nas'],
+];
+const social = [
+  ['Instagram', 'https://www.instagram.com/minelly_coffee2.0'],
+  ['TikTok', 'https://www.tiktok.com/@minelly_coffee'],
+  ['Facebook', 'https://www.facebook.com/minelly.ua/'],
+];
+---
+
+<footer class="footer">
+  <div class="container footer__inner">
+    <div class="footer__top">
+      <div class="footer__brand">
+        <Image src={logo} alt="Minelly coffee" height={60} />
+        <a href={`tel:${PHONE}`} class="display footer__phone">{PHONE_LABEL}</a>
+        <span class="footer__muted">Сайт приймає замовлення з 9:00 до 20:00</span>
+      </div>
+      <nav aria-label="Каталог" class="footer__col">
+        {catalog.map(([label, href]) => <a href={shop(href, 'footer')}>{label}</a>)}
+      </nav>
+      <nav aria-label="Покупцям" class="footer__col">
+        {buyers.map(([label, href]) => <a href={shop(href, 'footer')}>{label}</a>)}
+      </nav>
+      <nav aria-label="Соцмережі" class="footer__col">
+        {social.map(([label, href]) => <a href={href} rel="noopener">{label}</a>)}
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© 2026 ТОВ «Мінеллі». Українська кава власного виробництва</span>
+      <span>Гостомель · Київ</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    margin-top: 112px;
+    background: var(--sand);
+  }
+
+  .footer__inner {
+    padding-block: 64px 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 48px;
+  }
+
+  .footer__top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 40px;
+  }
+
+  .footer__brand {
+    flex: 1 1 260px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  .footer__brand img {
+    height: 60px;
+    width: auto;
+  }
+
+  .footer__phone {
+    font-size: 22px;
+    text-decoration: none;
+  }
+
+  .footer__muted {
+    font-size: 15px;
+    color: var(--muted);
+  }
+
+  .footer__col {
+    flex: 0 1 200px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .footer__col a {
+    text-decoration: none;
+  }
+
+  .footer__col a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .footer__bottom {
+    padding-top: 22px;
+    border-top: 1.5px solid #dccdb6;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+</style>

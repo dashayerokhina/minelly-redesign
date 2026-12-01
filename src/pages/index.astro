@@ -1,0 +1,31 @@
+---
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import ProcessScene from '../components/ProcessScene.astro';
+import Categories from '../components/Categories.astro';
+import Blends from '../components/Blends.astro';
+import Drips from '../components/Drips.astro';
+import Brew from '../components/Brew.astro';
+import About from '../components/About.astro';
+import Offer from '../components/Offer.astro';
+import Delivery from '../components/Delivery.astro';
+import Footer from '../components/Footer.astro';
+---
+
+<Base
+  title="Minelly — українська кава від виробника. Дріп-кава року 2025"
+  description="Дріп-кава, купажі Oro, Crema, Nero, мелена й specialty кава власного обсмаження з Гостомеля. Ціни виробника, безкоштовна доставка від 2 одиниць."
+>
+  <Hero />
+  <main>
+    <ProcessScene />
+    <Categories />
+    <Blends />
+    <Drips />
+    <Brew />
+    <About />
+    <Offer />
+    <Delivery />
+  </main>
+  <Footer />
+</Base>

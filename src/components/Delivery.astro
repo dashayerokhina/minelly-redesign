@@ -1,0 +1,91 @@
+---
+const delivery = [
+  ['По Україні', 'Нова пошта, Укрпошта, поштомати · 1–4 дні'],
+  ['Від 2 одиниць', 'Безкоштовно'],
+  ['У країни ЄС', 'Укрпошта · 7–14 робочих днів'],
+  ['Самовивіз', 'Шоурум, Київ, вул. Сирецько-Садова, 1'],
+];
+const stores = ['АТБ', 'Novus', 'Varus', 'Епіцентр', 'Rozetka'];
+---
+
+<section class="container section">
+  <div class="grid">
+    <div class="col">
+      <h2 class="display title">Доставка</h2>
+      <dl class="rows">
+        {
+          delivery.map(([term, value]) => (
+            <div class="rows__item">
+              <dt>{term}</dt>
+              <dd>{value}</dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+    <div class="col">
+      <h2 class="display title">Також на полицях</h2>
+      <p class="lead">Minelly продається в національних мережах і на маркетплейсах.</p>
+      <ul class="chips">
+        {stores.map((s) => <li>{s}</li>)}
+      </ul>
+    </div>
+  </div>
+</section>
+
+<style>
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
+    gap: 48px;
+  }
+
+  .col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+  }
+
+  .title {
+    font-size: 28px;
+  }
+
+  .rows {
+    margin: 0;
+    border-top: 1.5px solid var(--line);
+  }
+
+  .rows__item {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 16px 0;
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .rows dt {
+    font-weight: 600;
+  }
+
+  .rows dd {
+    margin: 0;
+    color: var(--muted);
+    text-align: right;
+  }
+
+  .chips {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .chips li {
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    padding: 12px 20px;
+    font-weight: 700;
+  }
+</style>

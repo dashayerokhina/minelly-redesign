@@ -1,0 +1,429 @@
+---
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg';
+import award from '../assets/award.png';
+import data from '../data/products.json';
+import { shop, productImage, PHONE, PHONE_LABEL } from '../lib/shop';
+
+const nav = [
+  { label: 'Дріп-кава', href: '/drip-kava' },
+  { label: 'Зерно', href: '/kava-v-zernax' },
+  { label: 'Мелена', href: '/melena-kava' },
+  { label: 'Specialty', href: '/catalog' },
+  { label: 'Набори', href: '/catalog' },
+  { label: 'Про нас', href: '/pro-nas' },
+];
+
+const fan = data.heroFan.map((item) => ({
+  ...item,
+  img: productImage(item.image),
+  delay: (0.1 + Math.abs(item.angle) / 60).toFixed(2),
+  z: 10 - Math.abs(item.angle) / 9,
+}));
+---
+
+<div class="strip">
+  <div class="container strip__inner">
+    <span>Безкоштовна доставка від 2 одиниць кави</span>
+    <span class="strip__accent">Новим клієнтам — 100 г кави в подарунок</span>
+  </div>
+</div>
+
+<div class="hero-wrap">
+  <header class="container header">
+    <a href={shop('/', 'logo')} class="header__logo" aria-label="Minelly, на головну">
+      <Image src={logo} alt="Minelly coffee" height={52} />
+    </a>
+    <nav class="header__nav" aria-label="Головне меню">
+      {nav.map((item) => <a href={shop(item.href, 'nav')}>{item.label}</a>)}
+    </nav>
+    <div class="header__actions">
+      <a href={`tel:${PHONE}`} class="header__phone">{PHONE_LABEL.replace('+38 ', '')}</a>
+      <a href={shop('/catalog', 'search')} class="icon-btn" aria-label="Пошук у каталозі">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="M20 20l-3.5-3.5"></path></svg>
+      </a>
+      <a href={shop('/catalog', 'header-cta')} class="btn btn--ink header__cta">Купити</a>
+    </div>
+  </header>
+
+  <section class="hero" id="top" data-hero>
+    <div class="hero__copy" data-hero-copy>
+      <h1 class="display hero__title">Насолода в кожній краплі: оберіть свою ідеальну каву</h1>
+      <div class="hero__actions">
+        <a href={shop('/catalog', 'hero')} class="btn btn--ink btn--lg">
+          Замовити
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </a>
+        <a href={`tel:${PHONE}`} class="btn btn--outline btn--lg">Отримати консультацію</a>
+      </div>
+    </div>
+
+    <div class="fan-wrap">
+      <div class="fan" data-hero-fan>
+        {
+          fan.map((item) => (
+            <a
+              href={shop(item.href, 'hero-fan')}
+              class="fan__item"
+              aria-label={item.name}
+              style={`--a:${item.angle}deg;--d:${item.delay}s;--h:${item.scale};z-index:${item.z}`}
+            >
+              <span class="fan__tip" aria-hidden="true">{item.name}</span>
+              <Image src={item.img} alt="" widths={[240, 480]} sizes="(max-width: 720px) 160px, 300px" loading="eager" />
+            </a>
+          ))
+        }
+      </div>
+      <div class="medal">
+        <Image
+          src={award}
+          alt="Медаль «№1 Дріп кава року 2025» — рейтинг кращих товарів і послуг України, аналітичний центр «Вибір країни»"
+          width={150}
+          height={149}
+          loading="eager"
+        />
+      </div>
+    </div>
+  </section>
+</div>
+
+<script>
+  // Віяло й заголовок трохи зсуваються слідом за мишкою — тільки для миші й без reduced motion.
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  const fan = document.querySelector<HTMLElement>('[data-hero-fan]');
+  const copy = document.querySelector<HTMLElement>('[data-hero-copy]');
+  const allowed =
+    matchMedia('(pointer: fine)').matches && !matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  if (hero && fan && copy && allowed) {
+    let frame = 0;
+    let mx = 0;
+    const apply = () => {
+      frame = 0;
+      fan.style.transform = `translateX(${mx * 18}px) rotate(${mx * 2.5}deg)`;
+      copy.style.transform = `translateX(${mx * -12}px)`;
+    };
+    hero.addEventListener('pointermove', (e) => {
+      const r = hero.getBoundingClientRect();
+      mx = ((e.clientX - r.left) / r.width - 0.5) * 2;
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+    hero.addEventListener('pointerleave', () => {
+      mx = 0;
+      if (!frame) frame = requestAnimationFrame(apply);
+    });
+  }
+</script>
+
+<style>
+  .strip {
+    background: var(--ink);
+    color: var(--milk);
+    font-size: 14px;
+    font-weight: 500;
+  }
+
+  .strip__inner {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 6px 28px;
+    padding-block: 10px;
+    text-align: center;
+  }
+
+  .strip__accent {
+    color: var(--yellow);
+  }
+
+  .hero-wrap {
+    background: var(--yellow);
+    position: relative;
+    z-index: 2;
+    overflow-x: clip;
+  }
+
+  .header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 16px 36px;
+    padding-block: 18px;
+  }
+
+  .header__logo {
+    display: flex;
+  }
+
+  .header__logo img {
+    height: 52px;
+    width: auto;
+  }
+
+  .header__nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 26px;
+    flex: 1 1 420px;
+    font-weight: 600;
+  }
+
+  .header__nav a {
+    text-decoration: none;
+  }
+
+  .header__nav a:hover,
+  .header__phone:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  .header__actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .header__phone {
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+    padding-inline: 8px;
+  }
+
+  .icon-btn {
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(42 22 8 / 35%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+  }
+
+  .icon-btn:hover {
+    background: var(--ink);
+    color: var(--yellow);
+  }
+
+  .hero {
+    position: relative;
+    /* Hero займає екран під шапкою, щоб віяло було видно одразу. */
+    min-height: clamp(640px, calc(100svh - 118px), 900px);
+    padding: 32px 24px 0;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero__copy {
+    position: relative;
+    z-index: 15;
+    max-width: 1100px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 26px;
+    text-align: center;
+    transition: transform 0.6s var(--ease-out);
+    animation: rise 1s var(--ease-out) backwards;
+  }
+
+  .hero__title {
+    font-size: clamp(34px, 5vw, 76px);
+    line-height: 1;
+    letter-spacing: -0.025em;
+    text-wrap: balance;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .fan-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 1400px;
+    flex: 1 1 auto;
+    min-height: 420px;
+  }
+
+  .fan {
+    position: absolute;
+    inset: 0;
+    transform-origin: 50% calc(100% + 1300px);
+    transition: transform 0.7s var(--ease-out);
+  }
+
+  .fan__item {
+    --pivot: clamp(700px, 90vw, 1300px);
+    position: absolute;
+    left: 50%;
+    bottom: -30px;
+    height: calc(clamp(220px, 24vw, 380px) * var(--h));
+    transform-origin: 50% calc(100% + var(--pivot));
+    transform: translateX(-50%) rotate(var(--a));
+    transition: transform 0.45s var(--ease-out);
+    filter: drop-shadow(0 26px 30px rgb(42 22 8 / 35%));
+    animation: fan-in 1.3s var(--ease-out) backwards;
+    animation-delay: var(--d);
+  }
+
+  .fan__item img {
+    display: block;
+    height: 100%;
+    width: auto;
+    max-width: none;
+  }
+
+  .fan__item:hover,
+  .fan__item:focus-visible {
+    transform: translateX(-50%) rotate(var(--a)) translateY(-44px) scale(1.05);
+    z-index: 30 !important;
+    outline: none;
+  }
+
+  .fan__item:focus-visible img {
+    outline: 3px solid var(--ink);
+    outline-offset: 6px;
+    border-radius: 8px;
+  }
+
+  .fan__tip {
+    position: absolute;
+    left: 50%;
+    top: -46px;
+    transform: translateX(-50%) rotate(calc(var(--a) * -1));
+    background: var(--ink);
+    color: var(--milk);
+    font-weight: 700;
+    font-size: 15px;
+    padding: 9px 16px;
+    border-radius: 999px;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.25s, top 0.25s;
+    pointer-events: none;
+  }
+
+  .fan__item:hover .fan__tip,
+  .fan__item:focus-visible .fan__tip {
+    opacity: 1;
+    top: -58px;
+  }
+
+  .medal {
+    position: absolute;
+    left: max(2%, 12px);
+    bottom: 150px;
+    z-index: 20;
+    width: 168px;
+    height: 168px;
+    border-radius: 50%;
+    background: var(--milk);
+    padding: 10px;
+    box-shadow: 0 18px 36px rgb(42 22 8 / 28%);
+    rotate: -8deg;
+    animation: pop 0.8s 1.1s cubic-bezier(0.3, 1.5, 0.5, 1) backwards;
+  }
+
+  .medal img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  @keyframes fan-in {
+    from {
+      opacity: 0;
+      transform: translateX(-50%) translateY(260px) rotate(0deg);
+    }
+    to {
+      opacity: 1;
+      transform: translateX(-50%) rotate(var(--a));
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      translate: 0 40px;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @keyframes pop {
+    from {
+      scale: 0;
+      rotate: -70deg;
+    }
+    to {
+      scale: 1;
+      rotate: -8deg;
+    }
+  }
+
+  @keyframes fan-out {
+    to {
+      scale: 1.08;
+      translate: 0 -20px;
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .fan-wrap {
+      animation: fan-out linear both;
+      animation-timeline: view();
+      animation-range: exit 0% exit 100%;
+    }
+  }
+
+  @media (max-width: 720px) {
+    .header__nav {
+      order: 3;
+      flex-basis: 100%;
+      gap: 6px 18px;
+      font-size: 15px;
+    }
+
+    .header__phone {
+      display: none;
+    }
+
+    .hero {
+      min-height: 640px;
+      padding-top: 24px;
+    }
+
+    .fan-wrap {
+      min-height: 330px;
+    }
+
+    .fan__item {
+      bottom: -20px;
+    }
+
+    .medal {
+      width: 112px;
+      height: 112px;
+      padding: 7px;
+      bottom: auto;
+      top: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .fan-wrap {
+      animation: none;
+    }
+  }
+</style>
