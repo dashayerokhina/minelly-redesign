@@ -99,14 +99,14 @@
     },
     {
       "name": "Bruno",
-      "image": null,
+      "image": "bruno.png",
       "arabica": 70,
       "origin": "Гватемала, Індія, Уганда, Колумбія",
-      "description": "[Опис смаку Bruno — уточнити в клієнта]",
+      "description": "М’яка, насичена кава з легкою цитрусовою кислинкою. У смаку — соковитий цитрусовий акцент, у післясмаку — сицилійський апельсин. Добре смакує і чорною, і з молоком.",
       "panel": "sand",
-      "price": null,
-      "priceNote": "250 г",
-      "href": "/kava-v-zernax"
+      "price": 1010,
+      "priceNote": "зерно, 1 кг",
+      "href": "/kava-v-zernax-tm-minelly-bruno-1000-g"
     },
     {
       "name": "Crema",
