@@ -248,6 +248,8 @@ const fan = data.heroFan.map((item) => ({
 
   .fan-wrap {
     position: relative;
+    z-index: 1; /* усе віяло (і підняті пачки) завжди під заголовком і кнопками */
+    margin-top: 24px;
     width: 100%;
     max-width: 1400px;
     flex: 1 1 auto;
@@ -266,7 +268,7 @@ const fan = data.heroFan.map((item) => ({
     position: absolute;
     left: 50%;
     bottom: -30px;
-    height: calc(clamp(230px, 26vw, 420px) * var(--h));
+    height: calc(clamp(220px, min(26vw, 50svh), 420px) * var(--h));
     transform-origin: 50% calc(100% + var(--pivot));
     transform: translateX(-50%) rotate(var(--a));
     transition: transform 0.45s var(--ease-out);
@@ -284,7 +286,7 @@ const fan = data.heroFan.map((item) => ({
 
   .fan__item:hover,
   .fan__item:focus-visible {
-    transform: translateX(-50%) rotate(var(--a)) translateY(-44px) scale(1.05);
+    transform: translateX(-50%) rotate(var(--a)) translateY(-24px) scale(1.03);
     z-index: 30 !important;
     outline: none;
   }
@@ -297,8 +299,9 @@ const fan = data.heroFan.map((item) => ({
 
   .fan__tip {
     position: absolute;
+    z-index: 1;
     left: 50%;
-    top: -46px;
+    top: 22px;
     transform: translateX(-50%) rotate(calc(var(--a) * -1));
     background: var(--ink);
     color: var(--milk);
@@ -315,7 +318,7 @@ const fan = data.heroFan.map((item) => ({
   .fan__item:hover .fan__tip,
   .fan__item:focus-visible .fan__tip {
     opacity: 1;
-    top: -58px;
+    top: 14px;
   }
 
   .medal {
