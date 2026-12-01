@@ -5,13 +5,14 @@ import award from '../assets/award.png';
 import data from '../data/products.json';
 import { shop, productImage, PHONE, PHONE_LABEL } from '../lib/shop';
 
+// Пункти меню як на minelly.com.ua.
 const nav = [
-  { label: 'Дріп-кава', href: '/drip-kava' },
-  { label: 'Зерно', href: '/kava-v-zernax' },
-  { label: 'Мелена', href: '/melena-kava' },
-  { label: 'Specialty', href: '/catalog' },
-  { label: 'Набори', href: '/catalog' },
+  { label: 'Каталог', href: '/catalog' },
+  { label: 'Акції', href: '/akciyi' },
+  { label: 'Оплата та доставка', href: '/dostavka-i-oplata' },
   { label: 'Про нас', href: '/pro-nas' },
+  { label: 'Виробництво', href: '/virobnictvo' },
+  { label: 'Контакти', href: '/contacts' },
 ];
 
 const fan = data.heroFan.map((item) => ({
@@ -384,6 +385,21 @@ const fan = data.heroFan.map((item) => ({
       animation: fan-out linear both;
       animation-timeline: view();
       animation-range: exit 0% exit 100%;
+    }
+  }
+
+  @media (max-width: 1180px) {
+    .header {
+      column-gap: 24px;
+    }
+
+    .header__nav {
+      gap: 8px 20px;
+      font-size: 15px;
+    }
+
+    .header__phone {
+      display: none;
     }
   }
 
