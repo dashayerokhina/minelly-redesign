@@ -32,7 +32,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <slot />
     <script>
       // «Рідка» заливка кнопок: коло росте з точки, де курсор зайшов, і стягується туди, де вийшов.
-      const buttons = document.querySelectorAll<HTMLElement>('.btn--ink, .btn--yellow');
+      const buttons = document.querySelectorAll<HTMLElement>('.btn');
 
       const place = (btn: HTMLElement, e: PointerEvent) => {
         const r = btn.getBoundingClientRect();

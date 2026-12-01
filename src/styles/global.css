@@ -90,6 +90,11 @@ button {
 }
 
 .btn {
+  /* «Рідка» заливка з точки курсора: --x/--y/--d виставляє скрипт у Base.astro,
+     без нього (клавіатура) — заливка з центру. */
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -101,36 +106,13 @@ button {
   font-size: 16px;
   text-decoration: none;
   border: 2px solid transparent;
-  transition: transform 0.2s var(--ease-out), background 0.2s, color 0.2s;
+  transition:
+    transform 0.2s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
 }
 
-.btn:hover {
-  transform: translateY(-2px);
-}
-
-.btn--ink {
-  --btn-fill: var(--yellow);
-  --btn-fill-text: var(--ink);
-  background: var(--ink);
-  color: var(--milk);
-}
-
-.btn--ink:hover {
-  color: var(--milk);
-}
-
-/* «Рідка» заливка з точки курсора для головних кнопок.
-   --x/--y/--d виставляє скрипт у Base.astro; без нього — заливка з центру. */
-.btn--ink,
-.btn--yellow {
-  position: relative;
-  overflow: hidden;
-  isolation: isolate;
-  transition: transform 0.2s var(--ease-out), color 0.35s var(--ease-out);
-}
-
-.btn--ink::before,
-.btn--yellow::before {
+.btn::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -145,18 +127,16 @@ button {
   pointer-events: none;
 }
 
-.btn--ink.is-filled,
-.btn--ink:focus-visible,
-.btn--yellow.is-filled,
-.btn--yellow:focus-visible {
-  color: var(--btn-fill-text);
+.btn:hover {
+  transform: translateY(-2px);
 }
 
-.btn--ink.is-filled::before,
-.btn--ink:focus-visible::before,
-.btn--yellow.is-filled::before,
-.btn--yellow:focus-visible::before {
-  transform: translate(-50%, -50%) scale(1);
+.btn--ink,
+.btn--ink:hover {
+  --btn-fill: var(--yellow);
+  --btn-fill-text: var(--ink);
+  background: var(--ink);
+  color: var(--milk);
 }
 
 /* На жовтому фоні жовта заливка зникла б — там темна кнопка заливається молочним. */
@@ -164,25 +144,39 @@ button {
   --btn-fill: var(--milk);
 }
 
-.btn--outline {
+.btn--outline,
+.btn--outline:hover {
+  --btn-fill: var(--ink);
+  --btn-fill-text: var(--milk);
   border-color: var(--ink);
   color: var(--ink);
 }
 
-.btn--outline:hover {
-  background: var(--ink);
-  color: var(--milk);
-}
-
-.btn--yellow {
+.btn--yellow,
+.btn--yellow:hover {
   --btn-fill: var(--milk);
   --btn-fill-text: var(--ink);
   background: var(--yellow);
   color: var(--ink);
 }
 
-.btn--yellow:hover {
-  color: var(--ink);
+/* Заливка: коло на всю кнопку, а рамка й фон (коли коло вже майже все закрило) набирають той самий колір —
+   щоб по краю не лишалося обвідки. При виході фон повертається одразу, а коло стягується поверх. */
+.btn.is-filled,
+.btn:focus-visible {
+  color: var(--btn-fill-text);
+  border-color: var(--btn-fill);
+  background-color: var(--btn-fill);
+  transition:
+    transform 0.2s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out),
+    background-color 0.15s linear 0.4s;
+}
+
+.btn.is-filled::before,
+.btn:focus-visible::before {
+  transform: translate(-50%, -50%) scale(1);
 }
 
 .btn--lg {
