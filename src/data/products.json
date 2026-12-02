@@ -108,23 +108,23 @@
       "name": "Crema",
       "image": "crema.png",
       "arabica": 60,
-      "origin": "[Уточнити]",
-      "description": "М’який купаж з оксамитовим тілом — на щоранкову чашку з молоком чи без.",
+      "origin": "Індія, Гватемала, Бразилія",
+      "description": "М’яка та збалансована кава на кожен день. У смаку — чорний шоколад, у післясмаку — мигдаль. Приємна м’яка гірчинка без різкої кислотності.",
       "panel": "sky",
-      "price": null,
-      "priceNote": "250 г",
-      "href": "/kava-v-zernax"
+      "price": 933,
+      "priceNote": "зерно, 1 кг",
+      "href": "/kava-v-zernax-tm-minelly-crema-1kg"
     },
     {
       "name": "Nero",
       "image": "nero.png",
       "arabica": 40,
       "origin": "Бразилія, Індія, Уганда",
-      "description": "Найміцніший купаж лінійки: насичений, зі щільним смаком.",
+      "description": "Насичена й виразна кава для тих, хто любить міцніший смак. У чашці — чорний шоколад, у післясмаку — лісовий горіх.",
       "panel": "yellow",
-      "price": null,
-      "priceNote": "250 г",
-      "href": "/kava-v-zernax"
+      "price": 844,
+      "priceNote": "зерно, 1 кг",
+      "href": "/zernova-kava-tm-minelly-nero-1000-g"
     }
   ],
   "drips": [
