@@ -13,7 +13,7 @@ import { shop, productImage } from '../lib/shop';
           <Image src={productImage(cat.image)} alt={cat.alt} widths={[280, 560]} sizes="(max-width: 720px) 90vw, 300px" class="card__img" />
           <span class="card__row">
             <span class="display card__name">{cat.name}</span>
-            <span class={`card__dot card__dot--${cat.tone}`} aria-hidden="true">
+            <span class="card__dot" aria-hidden="true">
               <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6" /></svg>
             </span>
           </span>
@@ -89,20 +89,13 @@ import { shop, productImage } from '../lib/shop';
     justify-content: center;
     background: var(--ink);
     color: var(--milk);
-    transition: transform 0.3s var(--ease-out);
+    transition: transform 0.3s var(--ease-out), background 0.3s, color 0.3s;
   }
 
   .card:hover .card__dot {
     transform: translateX(4px);
-  }
-
-  .card__dot--yellow {
     background: var(--yellow);
     color: var(--ink);
-  }
-
-  .card__dot--blue {
-    background: var(--blue);
   }
 
   .card__note {

@@ -89,6 +89,16 @@ button {
   color: var(--muted);
 }
 
+.fill-fx {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  transition:
+    transform 0.2s var(--ease-out),
+    color 0.35s var(--ease-out),
+    border-color 0.35s var(--ease-out);
+}
+
 .btn {
   /* «Рідка» заливка з точки курсора: --x/--y/--d виставляє скрипт у Base.astro,
      без нього (клавіатура) — заливка з центру. */
@@ -112,7 +122,8 @@ button {
     border-color 0.35s var(--ease-out);
 }
 
-.btn::before {
+.btn::before,
+.fill-fx::before {
   content: '';
   position: absolute;
   z-index: -1;
@@ -163,7 +174,9 @@ button {
 /* Заливка: коло на всю кнопку, а рамка й фон (коли коло вже майже все закрило) набирають той самий колір —
    щоб по краю не лишалося обвідки. При виході фон повертається одразу, а коло стягується поверх. */
 .btn.is-filled,
-.btn:focus-visible {
+.btn:focus-visible,
+.fill-fx.is-filled,
+.fill-fx:focus-visible {
   color: var(--btn-fill-text);
   border-color: var(--btn-fill);
   background-color: var(--btn-fill);
@@ -175,7 +188,9 @@ button {
 }
 
 .btn.is-filled::before,
-.btn:focus-visible::before {
+.btn:focus-visible::before,
+.fill-fx.is-filled::before,
+.fill-fx:focus-visible::before {
   transform: translate(-50%, -50%) scale(1);
 }
 

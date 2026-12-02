@@ -18,7 +18,7 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
           <button
             type="button"
             role="tab"
-            class="tab"
+            class="tab fill-fx"
             id={`blend-tab-${i}`}
             aria-controls={`blend-panel-${i}`}
             aria-selected={i === 0 ? 'true' : 'false'}
@@ -140,6 +140,9 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
   }
 
   .tab {
+    /* заливка з точки курсора — як у кнопок (.fill-fx у global.css) */
+    --btn-fill: var(--ink);
+    --btn-fill-text: var(--milk);
     min-height: 48px;
     padding: 0 22px;
     border-radius: 999px;
@@ -148,11 +151,13 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
     color: var(--ink);
     font-weight: 700;
     font-size: 16px;
-    transition: background 0.2s, color 0.2s, border-color 0.2s;
   }
 
-  .tab:hover {
-    border-color: var(--ink);
+  /* стилі блоку сильніші за глобальні — тому колір тексту й рамки під час заливки задаємо тут */
+  .tab.is-filled,
+  .tab:focus-visible {
+    color: var(--btn-fill-text);
+    border-color: var(--btn-fill);
   }
 
   .tab[aria-selected='true'] {

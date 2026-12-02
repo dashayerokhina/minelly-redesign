@@ -57,32 +57,28 @@
       "image": "boks.png",
       "alt": "Дегустаційний бокс дріп-кави",
       "note": "Окремі дріпи, набори й подарункові бокси",
-      "href": "/drip-kava",
-      "tone": "yellow"
+      "href": "/drip-kava"
     },
     {
       "name": "Зерно",
       "image": "oro.png",
       "alt": "Кава в зернах Oro",
       "note": "Купажі Oro, Bruno, Crema, Nero і моносорти арабіки",
-      "href": "/kava-v-zernax",
-      "tone": "ink"
+      "href": "/kava-v-zernax"
     },
     {
       "name": "Мелена",
       "image": "tonka.png",
       "alt": "Мелена ароматизована кава «Тонка»",
       "note": "Класична й ароматизована: тонка, кокос, кориця, ром",
-      "href": "/melena-kava",
-      "tone": "ink"
+      "href": "/melena-kava"
     },
     {
       "name": "Specialty",
       "image": "salvador.png",
       "alt": "Кава specialty Сальвадор Morazan",
       "note": "Відбірні лоти з невеликих ферм",
-      "href": "/catalog",
-      "tone": "blue"
+      "href": "/catalog"
     }
   ],
   "blends": [
