@@ -322,13 +322,19 @@ const fan = data.heroFan.map((item) => ({
     top: 14px;
   }
 
+  /* Медаль — над крайньою лівою пачкою (Тонка), шаром ПІД віялом:
+     піднята при наведенні пачка з назвою завжди поверх медалі.
+     Координати рахуються з тих самих величин, що й віяло (--pivot, розмір пачки). */
   .medal {
+    --pivot: clamp(520px, 66vw, 960px);
+    --pack: clamp(220px, min(26vw, 50svh), 420px);
+    --size: 160px;
     position: absolute;
-    left: max(24px, calc(50% - 640px));
-    top: 36px;
-    z-index: 16;
-    width: 160px;
-    height: 160px;
+    left: max(12px, calc(50% - 0.454 * var(--pivot) - var(--size) / 2));
+    bottom: calc(var(--pack) * 0.86 - 0.109 * var(--pivot) + 24px);
+    z-index: 0;
+    width: var(--size);
+    height: var(--size);
     border-radius: 50%;
     background: var(--milk);
     padding: 10px;
@@ -396,12 +402,7 @@ const fan = data.heroFan.map((item) => ({
      щоб не займати окремий рядок і не закривати назву пачки при наведенні. */
   @media (max-width: 1200px) {
     .medal {
-      top: auto;
-      left: max(12px, 4%);
-      bottom: calc(clamp(220px, min(26vw, 50svh), 420px) * 0.95);
-      z-index: 0;
-      width: 120px;
-      height: 120px;
+      --size: 120px;
       padding: 8px;
     }
   }
@@ -447,8 +448,7 @@ const fan = data.heroFan.map((item) => ({
     }
 
     .medal {
-      width: 92px;
-      height: 92px;
+      --size: 92px;
       padding: 6px;
     }
   }
