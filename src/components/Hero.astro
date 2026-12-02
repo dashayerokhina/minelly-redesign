@@ -59,6 +59,15 @@ const fan = data.heroFan.map((item) => ({
       </div>
     </div>
 
+    <div class="medal">
+      <Image
+        src={award}
+        alt="Медаль «№1 Дріп кава року 2025» — рейтинг кращих товарів і послуг України, аналітичний центр «Вибір країни»"
+        width={150}
+        height={149}
+        loading="eager"
+      />
+    </div>
     <div class="fan-wrap">
       <div class="fan" data-hero-fan>
         {
@@ -74,15 +83,6 @@ const fan = data.heroFan.map((item) => ({
             </a>
           ))
         }
-      </div>
-      <div class="medal">
-        <Image
-          src={award}
-          alt="Медаль «№1 Дріп кава року 2025» — рейтинг кращих товарів і послуг України, аналітичний центр «Вибір країни»"
-          width={150}
-          height={149}
-          loading="eager"
-        />
       </div>
     </div>
   </section>
@@ -244,6 +244,7 @@ const fan = data.heroFan.map((item) => ({
     flex-wrap: wrap;
     justify-content: center;
     gap: 12px;
+    margin-top: 18px;
   }
 
   .fan-wrap {
@@ -323,11 +324,11 @@ const fan = data.heroFan.map((item) => ({
 
   .medal {
     position: absolute;
-    left: max(2%, 12px);
-    bottom: 150px;
-    z-index: 20;
-    width: 168px;
-    height: 168px;
+    right: max(24px, calc(50% - 640px));
+    top: 36px;
+    z-index: 16;
+    width: 160px;
+    height: 160px;
     border-radius: 50%;
     background: var(--milk);
     padding: 10px;
@@ -391,6 +392,21 @@ const fan = data.heroFan.map((item) => ({
     }
   }
 
+  /* До 1200 px медаль — у лівому верхньому куті віяла, але ПІД пачками (віяло z-index 1),
+     щоб не займати окремий рядок і не закривати назву пачки при наведенні. */
+  @media (max-width: 1200px) {
+    .medal {
+      right: auto;
+      top: auto;
+      left: max(12px, 4%);
+      bottom: calc(clamp(220px, min(26vw, 50svh), 420px) * 0.95);
+      z-index: 0;
+      width: 120px;
+      height: 120px;
+      padding: 8px;
+    }
+  }
+
   @media (max-width: 1180px) {
     .header {
       column-gap: 24px;
@@ -432,11 +448,9 @@ const fan = data.heroFan.map((item) => ({
     }
 
     .medal {
-      width: 112px;
-      height: 112px;
-      padding: 7px;
-      bottom: auto;
-      top: 0;
+      width: 92px;
+      height: 92px;
+      padding: 6px;
     }
   }
 
