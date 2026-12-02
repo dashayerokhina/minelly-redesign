@@ -324,7 +324,7 @@ const fan = data.heroFan.map((item) => ({
 
   .medal {
     position: absolute;
-    right: max(24px, calc(50% - 640px));
+    left: max(24px, calc(50% - 640px));
     top: 36px;
     z-index: 16;
     width: 160px;
@@ -396,7 +396,6 @@ const fan = data.heroFan.map((item) => ({
      щоб не займати окремий рядок і не закривати назву пачки при наведенні. */
   @media (max-width: 1200px) {
     .medal {
-      right: auto;
       top: auto;
       left: max(12px, 4%);
       bottom: calc(clamp(220px, min(26vw, 50svh), 420px) * 0.95);
