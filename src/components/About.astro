@@ -135,12 +135,12 @@ const facts = [
 </script>
 
 <style>
+  /* Блок іде одразу після темного «Як заварити дріп» — без відступу, щоб не було світлої смуги. */
   .about {
     position: relative;
-    margin-top: 112px;
-    min-height: clamp(620px, 100svh, 860px);
+    min-height: clamp(560px, 84svh, 780px);
     display: flex;
-    align-items: flex-end;
+    align-items: center;
     overflow: hidden;
     background: var(--ink);
     color: var(--milk);
@@ -154,55 +154,53 @@ const facts = [
     object-fit: cover;
   }
 
-  /* Затемнення для читабельності: щільніше там, де текст (ліворуч і знизу). */
+  /* Затемнення для читабельності: щільніше ліворуч, де текст. */
   .about__shade {
     position: absolute;
     inset: 0;
     background:
-      linear-gradient(90deg, rgb(42 22 8 / 90%) 0%, rgb(42 22 8 / 72%) 42%, rgb(42 22 8 / 25%) 100%),
-      linear-gradient(0deg, rgb(42 22 8 / 70%) 0%, rgb(42 22 8 / 0%) 45%);
+      linear-gradient(90deg, rgb(42 22 8 / 88%) 0%, rgb(42 22 8 / 70%) 50%, rgb(42 22 8 / 45%) 100%),
+      linear-gradient(0deg, rgb(42 22 8 / 45%) 0%, rgb(42 22 8 / 0%) 40%);
   }
 
+  /* Дві колонки ~60/40, обидві по центру висоти. */
   .about__inner {
     position: relative;
     z-index: 1;
     width: 100%;
-    padding-block: 112px 96px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: flex-end;
-    justify-content: space-between;
-    gap: 48px;
+    padding-block: 120px;
+    display: grid;
+    grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
+    align-items: center;
+    gap: 48px 96px;
   }
 
   .about__text {
-    flex: 1 1 520px;
-    max-width: 640px;
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 22px;
+    gap: 20px;
   }
 
   .about__title {
-    font-size: clamp(36px, 5vw, 68px);
-    line-height: 1;
-    margin-bottom: 6px;
+    font-size: clamp(34px, 3.9vw, 56px);
+    line-height: 1.02;
+    margin-bottom: 8px;
   }
 
   .about__text p {
     margin: 0;
+    max-width: 580px;
     font-size: 18px;
     line-height: 1.6;
     color: var(--ink-soft);
   }
 
   .about__text .btn {
-    margin-top: 10px;
+    margin-top: 12px;
   }
 
   .about__facts {
-    flex: 0 1 380px;
     list-style: none;
     margin: 0;
     padding: 0;
@@ -210,8 +208,10 @@ const facts = [
   }
 
   .about__facts li {
-    padding: 16px 0;
+    padding: 22px 0;
     border-bottom: 1.5px solid rgb(251 248 241 / 30%);
+    font-size: 20px;
+    line-height: 1.35;
     font-weight: 600;
   }
 
@@ -219,7 +219,7 @@ const facts = [
     position: absolute;
     z-index: 2;
     right: max(24px, calc(50% - 616px));
-    top: 32px;
+    bottom: 32px;
     display: flex;
     gap: 10px;
   }
@@ -256,9 +256,20 @@ const facts = [
     display: block;
   }
 
+  @media (max-width: 960px) {
+    .about__inner {
+      grid-template-columns: minmax(0, 1fr);
+      padding-block: 96px 112px;
+    }
+
+    .about__facts li {
+      font-size: 17px;
+      padding: 16px 0;
+    }
+  }
+
   @media (max-width: 720px) {
     .about {
-      margin-top: 80px;
       min-height: 0;
     }
 
@@ -267,7 +278,7 @@ const facts = [
     }
 
     .about__inner {
-      padding-block: 96px 56px;
+      padding-block: 72px 96px;
       gap: 32px;
     }
 
@@ -275,12 +286,8 @@ const facts = [
       font-size: 16px;
     }
 
-    .about__facts {
-      flex-basis: 100%;
-    }
-
     .about__controls {
-      top: 20px;
+      bottom: 24px;
       right: 16px;
     }
   }
