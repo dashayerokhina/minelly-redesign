@@ -58,7 +58,7 @@ const steps = [
     view-timeline-name: --scene;
     view-timeline-axis: block;
     position: relative;
-    height: 1600px;
+    height: 1400px;
     background: var(--ink);
     color: var(--milk);
   }
@@ -248,13 +248,20 @@ const steps = [
       animation-timing-function: linear;
       animation-fill-mode: both;
       animation-timeline: --scene;
-      animation-range: contain 0% contain 100%;
+      /* старт, коли блок заїхав на ~30%, а не коли вже «прилип» — інакше перший екран порожній */
+      animation-range: entry 30% contain 100%;
     }
 
     .pack--oro { animation-name: oro; }
     .pack--crema { animation-name: crema; }
     .pack--nero { animation-name: nero; }
     .packs__disc { animation-name: disc; }
+    /* підписи й прогрес — від моменту, коли сцена «прилипла», щоб «01» встигли прочитати */
+    .cap,
+    .progress__bar {
+      animation-range: contain 0% contain 100%;
+    }
+
     .cap--1 { animation-name: cap1; }
     .cap--2 { animation-name: cap2; }
     .cap--3 { animation-name: cap3; }
@@ -307,7 +314,7 @@ const steps = [
 
   @media (max-width: 720px) {
     .scene {
-      height: 1500px;
+      height: 1300px;
     }
 
     .scene__grid {
