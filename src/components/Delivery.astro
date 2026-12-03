@@ -1,11 +1,25 @@
 ---
+import { Image } from 'astro:assets';
+import atb from '../assets/retail/atb.svg';
+import novus from '../assets/retail/novus.svg';
+import varus from '../assets/retail/varus.png';
+import epicentr from '../assets/retail/epicentr.svg';
+import rozetka from '../assets/retail/rozetka.png';
+
 const delivery = [
   ['По Україні', 'Нова пошта, Укрпошта, поштомати · 1–4 дні'],
   ['Від 2 одиниць', 'Безкоштовно'],
   ['У країни ЄС', 'Укрпошта · 7–14 робочих днів'],
   ['Самовивіз', 'Шоурум, Київ, вул. Сирецько-Садова, 1'],
 ];
-const stores = ['АТБ', 'Novus', 'Varus', 'Епіцентр', 'Rozetka'];
+// Логотипи мереж — з Wikimedia Commons (див. README).
+const stores = [
+  { name: 'АТБ', logo: atb },
+  { name: 'Novus', logo: novus },
+  { name: 'Varus', logo: varus },
+  { name: 'Епіцентр', logo: epicentr },
+  { name: 'Rozetka', logo: rozetka },
+];
 ---
 
 <section class="container section">
@@ -26,8 +40,14 @@ const stores = ['АТБ', 'Novus', 'Varus', 'Епіцентр', 'Rozetka'];
     <div class="col">
       <h2 class="display title">Також на полицях</h2>
       <p class="lead">Minelly продається в національних мережах і на маркетплейсах.</p>
-      <ul class="chips">
-        {stores.map((s) => <li>{s}</li>)}
+      <ul class="logos">
+        {
+          stores.map((s) => (
+            <li class="logos__item">
+              <Image src={s.logo} alt={s.name} height={36} class="logos__img" />
+            </li>
+          ))
+        }
       </ul>
     </div>
   </div>
@@ -73,19 +93,43 @@ const stores = ['АТБ', 'Novus', 'Varus', 'Епіцентр', 'Rozetka'];
     text-align: right;
   }
 
-  .chips {
+  .logos {
     list-style: none;
     margin: 0;
     padding: 0;
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(150px, 100%), 1fr));
+    gap: 12px;
   }
 
-  .chips li {
+  .logos__item {
+    height: 88px;
     border: 1.5px solid var(--line);
-    border-radius: 999px;
-    padding: 12px 20px;
-    font-weight: 700;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 0 18px;
+    transition: border-color 0.25s;
+  }
+
+  /* приглушені, щоб п'ять різних брендових кольорів не сперечалися з сайтом; колір — при наведенні */
+  .logos__img {
+    max-width: 100%;
+    max-height: 34px;
+    width: auto;
+    height: auto;
+    filter: grayscale(1) brightness(0.62) contrast(1.25);
+    opacity: 0.8;
+    transition: filter 0.3s, opacity 0.3s;
+  }
+
+  .logos__item:hover {
+    border-color: var(--ink);
+  }
+
+  .logos__item:hover .logos__img {
+    filter: none;
+    opacity: 1;
   }
 </style>
