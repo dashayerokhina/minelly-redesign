@@ -58,7 +58,9 @@ const steps = [
     view-timeline-name: --scene;
     view-timeline-axis: block;
     position: relative;
-    height: 1400px;
+    /* +160px зверху: туди звисають пачки з hero, тож текст сцени починається нижче за них */
+    height: 1560px;
+    padding-top: 160px;
     background: var(--ink);
     color: var(--milk);
   }
@@ -97,7 +99,7 @@ const steps = [
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: 18px;
+    gap: 24px;
   }
 
   .cap__num {
@@ -108,8 +110,8 @@ const steps = [
   }
 
   .cap__title {
-    font-size: clamp(30px, 3.8vw, 54px);
-    line-height: 1.06;
+    font-size: clamp(28px, 3.3vw, 48px);
+    line-height: 1.1;
     text-wrap: balance;
   }
 
@@ -314,7 +316,8 @@ const steps = [
 
   @media (max-width: 720px) {
     .scene {
-      height: 1300px;
+      height: 1420px;
+      padding-top: 120px;
     }
 
     .scene__grid {
