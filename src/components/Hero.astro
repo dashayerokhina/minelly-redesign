@@ -15,6 +15,7 @@ const fan = data.heroFan.map((item) => ({
 
 <div class="strip">
   <div class="container strip__inner">
+    <span class="strip__concept">Концепт редизайну</span>
     <span>Безкоштовна доставка від 2 одиниць кави</span>
     <span class="strip__accent">Новим клієнтам — 100 г кави в подарунок</span>
   </div>
@@ -155,6 +156,18 @@ const fan = data.heroFan.map((item) => ({
 
   .strip__accent {
     color: var(--yellow);
+  }
+
+  /* Позначка демо: щоб випадковий відвідувач не сприйняв концепт за офіційний сайт */
+  .strip__concept {
+    padding: 1px 10px;
+    border: 1px solid var(--ink-line);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
   }
 
   .hero-wrap {

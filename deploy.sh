@@ -5,6 +5,7 @@ set -e
 REPO=minelly-redesign
 OWNER=dashayerokhina
 SITE="https://$OWNER.github.io" BASE="/$REPO" npm run build
+rm -rf dist/og          # макет прев'ю — лише для знімка public/og.png
 touch dist/.nojekyll   # інакше GitHub Pages не віддасть папку _astro
 TMP=$(mktemp -d)
 cp -R dist/. "$TMP"

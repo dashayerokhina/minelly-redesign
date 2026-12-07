@@ -39,3 +39,11 @@ npm run build    # статична збірка в dist/
 - Ціни там, де стоїть `null` у `products.json`.
 - Медаль за 2024 рік (заголовок «Дріп-кава року» 2024 і 2025) і медаль 2025 у більшому розмірі або SVG.
 - Домен промо-сайту (`site` в `astro.config.mjs`), аналітика.
+
+## Публікація демо (GitHub Pages)
+
+- `npm run deploy` — збирає сайт з адресою https://dashayerokhina.github.io/minelly-redesign/ і викладає його в гілку `gh-pages`.
+- Сайт закритий від індексації (`noindex`), у верхній смузі й футері — позначка «Концепт редизайну».
+- Прев'ю для посилань — `public/og.png` (1200×630), знімок сторінки `/og`. Перезняти:
+  `npm run build && npx astro preview`, потім
+  `"/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --hide-scrollbars --window-size=1200,630 --screenshot=public/og.png http://localhost:4321/og/`

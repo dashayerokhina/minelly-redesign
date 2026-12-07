@@ -1,0 +1,122 @@
+---
+// Макет картинки-прев'ю (1200×630) для посилання в месенджерах і пошті.
+// Знімок робиться в public/og.png (див. README); сама сторінка з публікації видаляється.
+import '../styles/global.css';
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg';
+import { productImage } from '../lib/shop';
+
+const packs = [
+  { img: 'tonka.png', a: -14, x: 0, h: 290 },
+  { img: 'crema.png', a: -5, x: 120, h: 340 },
+  { img: 'oro.png', a: 4, x: 250, h: 380 },
+  { img: 'nero.png', a: 12, x: 385, h: 330 },
+];
+---
+
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex, nofollow" />
+    <title>OG</title>
+  </head>
+  <body>
+    <div class="og">
+      <div class="og__copy">
+        <Image src={logo} alt="" height={64} class="og__logo" />
+        <h1 class="display og__title">Насолода в&nbsp;кожній краплі</h1>
+        <p class="og__lead">Українська кава від виробника: зерно, мелена, дріпи</p>
+        <span class="og__tag">Концепт редизайну сайту</span>
+      </div>
+      <div class="og__packs">
+        {
+          packs.map((p) => (
+            <Image
+              src={productImage(p.img)}
+              alt=""
+              widths={[600]}
+              sizes="300px"
+              loading="eager"
+              class="og__pack"
+              style={`left:${p.x}px;height:${p.h}px;rotate:${p.a}deg`}
+            />
+          ))
+        }
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  body {
+    margin: 0;
+    background: var(--yellow);
+  }
+
+  .og {
+    position: relative;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    background: var(--yellow);
+    color: var(--ink);
+  }
+
+  .og__copy {
+    position: absolute;
+    left: 72px;
+    top: 64px;
+    width: 500px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 22px;
+  }
+
+  .og__logo {
+    height: 64px;
+    width: auto;
+  }
+
+  .og__title {
+    margin-top: 28px;
+    font-size: 60px;
+    line-height: 1.04;
+  }
+
+  .og__lead {
+    margin: 0;
+    font-size: 22px;
+    max-width: 420px;
+    font-weight: 500;
+    line-height: 1.35;
+  }
+
+  .og__tag {
+    margin-top: 14px;
+    padding: 10px 20px;
+    border-radius: 999px;
+    background: var(--ink);
+    color: var(--yellow);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .og__packs {
+    position: absolute;
+    left: 620px;
+    right: 0;
+    bottom: -30px;
+    height: 520px;
+  }
+
+  .og__pack {
+    position: absolute;
+    bottom: 0;
+    width: auto;
+    max-width: none;
+    transform-origin: 50% 100%;
+    filter: drop-shadow(0 20px 24px rgb(42 22 8 / 28%));
+  }
+</style>
