@@ -1,8 +1,21 @@
 ---
+// Підказки — з інструкції на упаковці / minelly.com.ua: висока чашка, три підходи, дріп не має плавати.
 const steps = [
-  { title: 'Відкрийте й закріпіть', text: 'Відірвіть верх по лінії та розкладіть тримачі на краях чашки.' },
-  { title: 'Залийте гарячою водою', text: 'Тонкою цівкою, у кілька підходів, щоб кава встигала протекти.' },
-  { title: 'Зачекайте 3–4 хвилини', text: 'Зніміть дріп — і чашка готова. Кавоварка не знадобилась.' },
+  {
+    title: 'Відкрийте й закріпіть',
+    text: 'Відірвіть верх по лінії та розкладіть тримачі на краях чашки.',
+    tips: ['Висока чашка'],
+  },
+  {
+    title: 'Залийте гарячою водою',
+    text: 'Тонкою цівкою, у три підходи, щоб кава встигала протекти.',
+    tips: ['3 підходи', 'Дріп не торкається кави'],
+  },
+  {
+    title: 'Зачекайте 3–4 хвилини',
+    text: 'Зніміть дріп — і чашка готова. Кавоварка не знадобилась.',
+    tips: ['3–4 хв'],
+  },
 ];
 ---
 
@@ -16,9 +29,77 @@ const steps = [
       {
         steps.map((step, i) => (
           <li class="step">
-            <span class="display step__num">{i + 1}</span>
-            <h3 class="step__title">{step.title}</h3>
-            <p class="step__text">{step.text}</p>
+            <div class="art" aria-hidden="true">
+              <span class="display art__num">0{i + 1}</span>
+              {i === 0 && (
+                <svg class="art__svg" viewBox="0 0 240 210">
+                  {/* дріп-пакет: лінія відриву, відірвана смужка, розкладені тримачі */}
+                  <path class="ac s1-strip" d="M101 8 L141 0 L143 7 L103 15 Z" />
+                  <rect class="ln" x="100" y="20" width="40" height="54" rx="3" />
+                  <line class="ac dash" x1="100" y1="28" x2="140" y2="28" />
+                  <rect class="ln thin" x="108" y="38" width="24" height="26" rx="2" />
+                  <path class="ln" d="M100 38 L82 66 L100 62" />
+                  <path class="ln" d="M140 38 L158 66 L140 62" />
+                  <path class="ac thin" d="M70 52 H86 M74 48 L70 52 L74 56 M170 52 H154 M166 48 L170 52 L166 56" />
+                  {/* стрілка вниз — на чашку */}
+                  <g class="s1-arrow">
+                    <line class="ac dash" x1="120" y1="80" x2="120" y2="94" />
+                    <path class="ac" d="M115 92 L120 97 L125 92" />
+                  </g>
+                  {/* висока чашка */}
+                  <rect class="ln" x="80" y="104" width="80" height="10" rx="5" />
+                  <path class="ln" d="M86 114 L94 186 Q95 194 102 194 L138 194 Q145 194 146 186 L154 114" />
+                </svg>
+              )}
+              {i === 1 && (
+                <svg class="art__svg" viewBox="0 0 240 210">
+                  {/* носик чайника й цівка */}
+                  <path class="ln thick" d="M6 26 C40 22 64 32 86 52" />
+                  <path class="ac s2-stream" d="M88 56 Q106 64 116 84" />
+                  <text class="art__label" x="176" y="58">×3</text>
+                  <circle class="ac-fill s2-drop" cx="184" cy="74" r="2.5" />
+                  <circle class="ac-fill s2-drop" cx="194" cy="74" r="2.5" />
+                  <circle class="ac-fill s2-drop" cx="204" cy="74" r="2.5" />
+                  {/* дріп на чашці */}
+                  <rect class="ln" x="100" y="84" width="40" height="58" rx="3" />
+                  <path class="ln" d="M100 92 L84 110" />
+                  <path class="ln" d="M140 92 L156 110" />
+                  {/* кава в чашці — нижче дна дріпа */}
+                  <path class="coffee" d="M92 162 L148 162 L146 186 Q145 194 138 194 L102 194 Q95 194 94 186 Z" />
+                  <line class="ac" x1="92" y1="162" x2="148" y2="162" />
+                  <path class="ac thin gap" d="M120 146 V158" />
+                  <rect class="ln" x="80" y="104" width="80" height="10" rx="5" />
+                  <path class="ln" d="M86 114 L94 186 Q95 194 102 194 L138 194 Q145 194 146 186 L154 114" />
+                </svg>
+              )}
+              {i === 2 && (
+                <svg class="art__svg" viewBox="0 0 240 210">
+                  {/* пара */}
+                  <path class="ln thin s3-steam" d="M104 94 q-6 -10 0 -20 q6 -10 0 -20" />
+                  <path class="ln thin s3-steam" d="M120 90 q-6 -10 0 -20 q6 -10 0 -20" />
+                  <path class="ln thin s3-steam" d="M136 94 q-6 -10 0 -20 q6 -10 0 -20" />
+                  {/* таймер */}
+                  <circle class="track" cx="194" cy="48" r="20" />
+                  <circle class="ac s3-timer" cx="194" cy="48" r="20" pathLength="100" />
+                  <line class="ln s3-hand" x1="194" y1="48" x2="194" y2="34" />
+                  <circle class="ac-fill" cx="194" cy="48" r="2.5" />
+                  {/* готова кава */}
+                  <path class="coffee" d="M88 132 L152 132 L146 186 Q145 194 138 194 L102 194 Q95 194 94 186 Z" />
+                  <line class="ac" x1="88" y1="132" x2="152" y2="132" />
+                  <rect class="ln" x="80" y="104" width="80" height="10" rx="5" />
+                  <path class="ln" d="M86 114 L94 186 Q95 194 102 194 L138 194 Q145 194 146 186 L154 114" />
+                </svg>
+              )}
+            </div>
+            <div class="step__body">
+              <h3 class="step__title">{step.title}</h3>
+              <p class="step__text">{step.text}</p>
+              <ul class="tips">
+                {step.tips.map((t) => (
+                  <li class="tip">{t}</li>
+                ))}
+              </ul>
+            </div>
           </li>
         ))
       }
@@ -28,13 +109,13 @@ const steps = [
 
 <style>
   .brew {
-    margin-top: 112px;
+    margin-top: var(--space-section);
     background: var(--ink);
     color: var(--milk);
   }
 
   .brew__inner {
-    padding-block: 88px 96px;
+    padding-block: var(--space-section);
     display: flex;
     flex-direction: column;
     gap: 48px;
@@ -61,21 +142,107 @@ const steps = [
     padding: 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-    gap: 40px 32px;
+    gap: 40px 20px;
   }
 
   .step {
     display: flex;
     flex-direction: column;
-    gap: 14px;
-    padding-top: 24px;
-    border-top: 1.5px solid var(--ink-line);
+    gap: 24px;
   }
 
-  .step__num {
-    font-size: 64px;
+  /* Ілюстрація: плитка з лінійною графікою; номер кроку — невелика мітка в куті, не сперечається з малюнком */
+  .art {
+    position: relative;
+    aspect-ratio: 4 / 3;
+    padding: 48px 20px 16px; /* зверху місце під мітку «01» — малюнок під нею, а не під неї */
+    border: 1.5px solid var(--ink-line);
+    border-radius: 28px;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .art__num {
+    position: absolute;
+    top: 20px;
+    left: 24px;
+    font-size: 18px;
     line-height: 1;
     color: var(--yellow);
+  }
+
+  .art__svg {
+    position: relative;
+    width: auto;
+    height: 100%;
+    max-width: 100%;
+    overflow: visible;
+  }
+
+  .art__svg :global(*) {
+    vector-effect: non-scaling-stroke;
+  }
+
+  .ln,
+  .ac,
+  .track {
+    fill: none;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    stroke-width: 2;
+  }
+
+  .ln {
+    stroke: var(--ink-soft);
+  }
+
+  .ac {
+    stroke: var(--yellow);
+  }
+
+  .ac-fill {
+    fill: var(--yellow);
+  }
+
+  .thin {
+    stroke-width: 1.5;
+  }
+
+  .thick {
+    stroke-width: 6;
+  }
+
+  .dash {
+    stroke-dasharray: 3 5;
+  }
+
+  .gap {
+    stroke-dasharray: 2 4;
+    opacity: 0.7;
+  }
+
+  .track {
+    stroke: var(--ink-line);
+  }
+
+  .coffee {
+    fill: var(--yellow);
+    opacity: 0.18;
+  }
+
+  .art__label {
+    font-family: var(--font-display);
+    font-weight: 700;
+    font-size: 22px;
+    fill: var(--yellow);
+  }
+
+  .step__body {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
   }
 
   .step__title {
@@ -88,4 +255,163 @@ const steps = [
     line-height: 1.55;
     color: var(--ink-soft);
   }
+
+  .tips {
+    list-style: none;
+    margin: 4px 0 0;
+    padding: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tip {
+    padding: 4px 12px;
+    border: 1.5px solid var(--ink-line);
+    border-radius: 999px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--ink-soft);
+  }
+
+  @media (max-width: 720px) {
+    .art {
+      aspect-ratio: 16 / 10;
+      padding-top: 44px;
+    }
+
+    .art__num {
+      top: 16px;
+      left: 20px;
+    }
+  }
+
+  /* Рух — лише підказка до дії, і лише якщо користувач не просив менше анімацій */
+  @media (prefers-reduced-motion: no-preference) {
+    .s1-strip {
+      animation: tear 3.2s var(--ease-out) infinite;
+      transform-box: fill-box;
+      transform-origin: left bottom;
+    }
+
+    .s1-arrow {
+      animation: nudge 1.6s ease-in-out infinite;
+    }
+
+    .s2-stream {
+      stroke-dasharray: 4 6;
+      animation: flow 0.8s linear infinite;
+    }
+
+    .s2-drop {
+      animation: blink 2.4s ease-in-out infinite;
+    }
+
+    .s2-drop:nth-of-type(2) {
+      animation-delay: 0.8s;
+    }
+
+    .s2-drop:nth-of-type(3) {
+      animation-delay: 1.6s;
+    }
+
+    .s3-steam {
+      animation: steam 2.8s ease-in-out infinite;
+    }
+
+    .s3-steam:nth-of-type(2) {
+      animation-delay: 0.6s;
+    }
+
+    .s3-steam:nth-of-type(3) {
+      animation-delay: 1.2s;
+    }
+
+    .s3-timer {
+      stroke-dasharray: 100;
+      transform: rotate(-90deg);
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: timer 6s linear infinite;
+    }
+
+    .s3-hand {
+      transform-origin: 194px 48px;
+      animation: spin 6s linear infinite;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .s3-timer {
+      stroke-dasharray: 75 100;
+      transform: rotate(-90deg);
+      transform-box: fill-box;
+      transform-origin: center;
+    }
+  }
+
+  @keyframes tear {
+    0%,
+    20% {
+      transform: translate(0, 8px) rotate(0);
+      opacity: 1;
+    }
+    60%,
+    100% {
+      transform: translate(6px, -2px) rotate(-10deg);
+      opacity: 1;
+    }
+  }
+
+  @keyframes nudge {
+    50% {
+      transform: translateY(4px);
+    }
+  }
+
+  @keyframes flow {
+    to {
+      stroke-dashoffset: -10;
+    }
+  }
+
+  @keyframes blink {
+    0%,
+    100% {
+      opacity: 0.25;
+    }
+    30% {
+      opacity: 1;
+    }
+  }
+
+  @keyframes steam {
+    0% {
+      transform: translateY(6px);
+      opacity: 0;
+    }
+    40% {
+      opacity: 0.9;
+    }
+    100% {
+      transform: translateY(-10px);
+      opacity: 0;
+    }
+  }
+
+  @keyframes timer {
+    from {
+      stroke-dashoffset: 100;
+    }
+    to {
+      stroke-dashoffset: 0;
+    }
+  }
+
+  @keyframes spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
 </style>

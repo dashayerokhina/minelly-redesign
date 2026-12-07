@@ -6,7 +6,8 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
-    "preview": "astro preview"
+    "preview": "astro preview",
+    "deploy": "sh deploy.sh"
   },
   "dependencies": {
     "@fontsource-variable/onest": "^5.3.1",

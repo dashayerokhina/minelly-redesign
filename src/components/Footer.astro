@@ -15,10 +15,23 @@ const buyers = [
   ['Доставка в ЄС', '/dostavka-do-krayin-eu'],
   ['Про нас', '/pro-nas'],
 ];
+// Іконки — власні прості гліфи 24×24 у стилі сайту (без сторонніх бібліотек).
 const social = [
-  ['Instagram', 'https://www.instagram.com/minelly_coffee2.0'],
-  ['TikTok', 'https://www.tiktok.com/@minelly_coffee'],
-  ['Facebook', 'https://www.facebook.com/minelly.ua/'],
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/minelly_coffee2.0',
+    icon: '<rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/>',
+  },
+  {
+    name: 'TikTok',
+    href: 'https://www.tiktok.com/@minelly_coffee',
+    icon: '<path fill="currentColor" d="M16.6 3c.3 2.2 1.7 3.7 4 3.9v3.2a7.4 7.4 0 0 1-4-1.2v6.2a5.9 5.9 0 1 1-5.9-5.9l.9.1v3.3a2.6 2.6 0 1 0 1.7 2.5V3h3.3z"/>',
+  },
+  {
+    name: 'Facebook',
+    href: 'https://www.facebook.com/minelly.ua/',
+    icon: '<path fill="currentColor" d="M13.6 21v-7.6h2.6l.4-3.1h-3V8.4c0-.9.3-1.5 1.5-1.5h1.6V4.1a21 21 0 0 0-2.4-.1c-2.4 0-4 1.5-4 4.1v2.2H7.7v3.1h2.6V21h3.3z"/>',
+  },
 ];
 ---
 
@@ -29,15 +42,23 @@ const social = [
         <Image src={logo} alt="Minelly coffee" height={60} />
         <a href={`tel:${PHONE}`} class="display footer__phone">{PHONE_LABEL}</a>
         <span class="footer__muted">Сайт приймає замовлення з 9:00 до 20:00</span>
+        <ul class="social" aria-label="Minelly у соцмережах">
+          {
+            social.map((s) => (
+              <li>
+                <a href={s.href} class="social__link" rel="noopener" target="_blank" aria-label={`${s.name} (відкриється в новій вкладці)`}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" set:html={s.icon} />
+                </a>
+              </li>
+            ))
+          }
+        </ul>
       </div>
       <nav aria-label="Каталог" class="footer__col">
         {catalog.map(([label, href]) => <a href={shop(href, 'footer')}>{label}</a>)}
       </nav>
       <nav aria-label="Покупцям" class="footer__col">
         {buyers.map(([label, href]) => <a href={shop(href, 'footer')}>{label}</a>)}
-      </nav>
-      <nav aria-label="Соцмережі" class="footer__col">
-        {social.map(([label, href]) => <a href={href} rel="noopener">{label}</a>)}
       </nav>
     </div>
     <div class="footer__bottom">
@@ -49,7 +70,7 @@ const social = [
 
 <style>
   .footer {
-    margin-top: 112px;
+    margin-top: var(--space-section);
     background: var(--sand);
   }
 
@@ -85,6 +106,43 @@ const social = [
     text-decoration: none;
   }
 
+  /* Ховер як у шапці: колір лишається темним, з'являється підкреслення (а не глобальний синій) */
+  .footer__phone:hover,
+  .footer__col a:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-decoration-thickness: 1.5px;
+    text-underline-offset: 5px;
+  }
+
+  /* Соцмережі — круглі кнопки як .icon-btn у шапці: обвідка, при наведенні темна заливка й жовта іконка */
+  .social {
+    list-style: none;
+    margin: 8px 0 0;
+    padding: 0;
+    display: flex;
+    gap: 10px;
+  }
+
+  .social__link {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1.5px solid rgb(42 22 8 / 35%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--ink);
+    transition: background 0.25s, color 0.25s, border-color 0.25s;
+  }
+
+  .social__link:hover,
+  .social__link:focus-visible {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--yellow);
+  }
+
   .footer__muted {
     font-size: 15px;
     color: var(--muted);
@@ -101,9 +159,16 @@ const social = [
     text-decoration: none;
   }
 
-  .footer__col a:hover {
-    text-decoration: underline;
-    text-underline-offset: 4px;
+  @media (max-width: 720px) {
+    .footer__top {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 40px 20px;
+    }
+
+    .footer__brand {
+      grid-column: 1 / -1;
+    }
   }
 
   .footer__bottom {

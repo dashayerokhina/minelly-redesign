@@ -1,20 +1,21 @@
 ---
 import { Image } from 'astro:assets';
-import atb from '../assets/retail/atb.svg';
+import atb from '../assets/retail/atb.png';
 import novus from '../assets/retail/novus.svg';
 import varus from '../assets/retail/varus.png';
 import epicentr from '../assets/retail/epicentr.svg';
 import rozetka from '../assets/retail/rozetka.png';
 
+// Безкоштовна доставка — найсильніший аргумент блоку, тому вона перша й виділена.
 const delivery = [
-  ['По Україні', 'Нова пошта, Укрпошта, поштомати · 1–4 дні'],
-  ['Від 2 одиниць', 'Безкоштовно'],
-  ['У країни ЄС', 'Укрпошта · 7–14 робочих днів'],
-  ['Самовивіз', 'Шоурум, Київ, вул. Сирецько-Садова, 1'],
+  { term: 'Від 2 одиниць', value: 'Безкоштовно', accent: true },
+  { term: 'По Україні', value: 'Нова пошта, Укрпошта, поштомати · 1–4 дні' },
+  { term: 'У країни ЄС', value: 'Укрпошта · 7–14 робочих днів' },
+  { term: 'Самовивіз', value: 'Шоурум, Київ, вул. Сирецько-Садова, 1' },
 ];
 // Логотипи мереж — з Wikimedia Commons (див. README).
 const stores = [
-  { name: 'АТБ', logo: atb },
+  { name: 'АТБ', logo: atb, square: true },
   { name: 'Novus', logo: novus },
   { name: 'Varus', logo: varus },
   { name: 'Епіцентр', logo: epicentr },
@@ -22,16 +23,16 @@ const stores = [
 ];
 ---
 
-<section class="container section">
+<section class="container section" id="delivery">
   <div class="grid">
     <div class="col">
       <h2 class="display title">Доставка</h2>
       <dl class="rows">
         {
-          delivery.map(([term, value]) => (
-            <div class="rows__item">
-              <dt>{term}</dt>
-              <dd>{value}</dd>
+          delivery.map((d) => (
+            <div class:list={['rows__item', { 'rows__item--accent': d.accent }]}>
+              <dt>{d.term}</dt>
+              <dd>{d.accent ? <span class="free">{d.value}</span> : d.value}</dd>
             </div>
           ))
         }
@@ -44,7 +45,12 @@ const stores = [
         {
           stores.map((s) => (
             <li class="logos__item">
-              <Image src={s.logo} alt={s.name} height={36} class="logos__img" />
+              <Image
+                src={s.logo}
+                alt={s.name}
+                height={s.square ? 112 : 36}
+                class:list={['logos__img', { 'logos__img--square': s.square }]}
+              />
             </li>
           ))
         }
@@ -54,16 +60,25 @@ const stores = [
 </section>
 
 <style>
+  /* Дві колонки лише на широких екранах; на середніх — одна, щоб рядки не стискались */
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr));
-    gap: 48px;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 64px;
+  }
+
+  @media (min-width: 1100px) {
+    .grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 48px;
+    }
   }
 
   .col {
     display: flex;
     flex-direction: column;
     gap: 20px;
+    min-width: 0;
   }
 
   .title {
@@ -77,6 +92,7 @@ const stores = [
 
   .rows__item {
     display: flex;
+    align-items: center;
     justify-content: space-between;
     gap: 16px;
     padding: 16px 0;
@@ -85,12 +101,27 @@ const stores = [
 
   .rows dt {
     font-weight: 600;
+    white-space: nowrap;
   }
 
   .rows dd {
     margin: 0;
     color: var(--muted);
     text-align: right;
+    text-wrap: balance;
+  }
+
+  .free {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    background: var(--yellow);
+    color: var(--ink);
+    font-weight: 700;
+  }
+
+  .rows__item--accent dt {
+    font-size: 18px;
   }
 
   .logos {
@@ -124,6 +155,10 @@ const stores = [
     transition: filter 0.3s, opacity 0.3s;
   }
 
+  .logos__img--square {
+    max-height: 56px;
+  }
+
   .logos__item:hover {
     border-color: var(--ink);
   }
@@ -131,5 +166,17 @@ const stores = [
   .logos__item:hover .logos__img {
     filter: none;
     opacity: 1;
+  }
+
+  @media (max-width: 520px) {
+    .rows__item:not(.rows__item--accent) {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 4px;
+    }
+
+    .rows__item:not(.rows__item--accent) dd {
+      text-align: left;
+    }
   }
 </style>

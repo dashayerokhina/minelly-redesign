@@ -15,7 +15,6 @@ const facts = [
   <video
     class="about__video"
     muted
-    loop
     playsinline
     preload="none"
     poster={`${VIDEO_HOST}/images/uploads/pro-nas.jpg`}
@@ -41,20 +40,26 @@ const facts = [
       <a href={shop('/virobnictvo', 'about')} class="btn btn--yellow btn--lg">Більше про виробництво</a>
     </div>
 
-    <ul class="about__facts">
-      {facts.map((fact) => <li>{fact}</li>)}
-    </ul>
-  </div>
+    <div class="about__side">
+      <ul class="about__facts">
+        {facts.map((fact) => <li>{fact}</li>)}
+      </ul>
 
-  <div class="about__controls">
+      <div class="about__controls">
     <button type="button" class="ctrl" data-about-play aria-label="Поставити відео на паузу" aria-pressed="false">
       <svg class="ctrl__pause" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"></rect><rect x="14" y="5" width="4" height="14" rx="1"></rect></svg>
       <svg class="ctrl__play" width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"></path></svg>
+      <span class="ctrl__label ctrl__pause" aria-hidden="true">Пауза</span>
+      <span class="ctrl__label ctrl__play" aria-hidden="true">Відтворити</span>
     </button>
     <button type="button" class="ctrl" data-about-sound aria-label="Увімкнути звук" aria-pressed="false">
       <svg class="ctrl__muted" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="m22 9-6 6M16 9l6 6"></path></svg>
       <svg class="ctrl__sound" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H3v6h3l5 4z"></path><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"></path></svg>
+      <span class="ctrl__label ctrl__muted" aria-hidden="true">Увімкнути звук</span>
+      <span class="ctrl__label ctrl__sound" aria-hidden="true">Вимкнути звук</span>
     </button>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -65,7 +70,33 @@ const facts = [
   const playBtn = document.querySelector<HTMLButtonElement>('[data-about-play]');
   const soundBtn = document.querySelector<HTMLButtonElement>('[data-about-sound]');
 
+  // У файлі на початку (~3 с) і в кінці (~8 с) — заставка з логотипом і чорний кадр.
+  // Крутимо лише середину ролика, тож логотип не з'являється під текстом.
+  const CLIP_START = 3.2;
+  const CLIP_TAIL = 8.2;
+
   if (section && video && playBtn && soundBtn) {
+    const clipEnd = () => (Number.isFinite(video.duration) ? video.duration - CLIP_TAIL : Infinity);
+    video.addEventListener('loadedmetadata', () => {
+      if (video.currentTime < CLIP_START) video.currentTime = CLIP_START;
+    });
+    const loopClip = () => {
+      if (video.currentTime >= clipEnd() || video.ended) {
+        video.currentTime = CLIP_START;
+        if (!video.paused || video.ended) video.play().catch(() => {});
+      }
+    };
+    video.addEventListener('timeupdate', loopClip);
+    video.addEventListener('ended', loopClip);
+    // точніше за timeupdate (~4 рази на секунду): перевіряємо кожен кадр, де браузер це вміє
+    if ('requestVideoFrameCallback' in video) {
+      const onFrame = () => {
+        loopClip();
+        video.requestVideoFrameCallback(onFrame);
+      };
+      video.requestVideoFrameCallback(onFrame);
+    }
+
     const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
     // reduced motion — відео не стартує саме, лише по кнопці
     let userPaused = reduced;
@@ -168,7 +199,7 @@ const facts = [
     position: relative;
     z-index: 1;
     width: 100%;
-    padding-block: 120px;
+    padding-block: var(--space-section);
     display: grid;
     grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
     align-items: center;
@@ -200,6 +231,12 @@ const facts = [
     margin-top: 12px;
   }
 
+  .about__side {
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+  }
+
   .about__facts {
     list-style: none;
     margin: 0;
@@ -215,19 +252,20 @@ const facts = [
     font-weight: 600;
   }
 
+  /* Керування відео — у композиції, під фактами, з підписами */
   .about__controls {
-    position: absolute;
-    z-index: 2;
-    right: max(24px, calc(50% - 616px));
-    bottom: 32px;
     display: flex;
+    flex-wrap: wrap;
     gap: 10px;
   }
 
   .ctrl {
-    width: 48px;
-    height: 48px;
-    border-radius: 50%;
+    min-height: 44px;
+    padding: 0 18px 0 14px;
+    gap: 8px;
+    border-radius: 999px;
+    font-size: 14px;
+    font-weight: 600;
     border: 1.5px solid rgb(251 248 241 / 55%);
     background: rgb(42 22 8 / 35%);
     backdrop-filter: blur(6px);
@@ -244,22 +282,22 @@ const facts = [
     color: var(--ink);
   }
 
-  .ctrl__play,
-  .ctrl__sound,
-  .is-paused .ctrl__pause,
-  .has-sound .ctrl__muted {
+  .ctrl :global(.ctrl__play),
+  .ctrl :global(.ctrl__sound),
+  .is-paused .ctrl :global(.ctrl__pause),
+  .has-sound .ctrl :global(.ctrl__muted) {
     display: none;
   }
 
-  .is-paused .ctrl__play,
-  .has-sound .ctrl__sound {
+  .is-paused .ctrl :global(.ctrl__play),
+  .has-sound .ctrl :global(.ctrl__sound) {
     display: block;
   }
 
   @media (max-width: 960px) {
     .about__inner {
       grid-template-columns: minmax(0, 1fr);
-      padding-block: 96px 112px;
+      padding-block: var(--space-section);
     }
 
     .about__facts li {
@@ -278,17 +316,12 @@ const facts = [
     }
 
     .about__inner {
-      padding-block: 72px 96px;
+      padding-block: var(--space-section);
       gap: 32px;
     }
 
     .about__text p {
       font-size: 16px;
-    }
-
-    .about__controls {
-      bottom: 24px;
-      right: 16px;
     }
   }
 </style>

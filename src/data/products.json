@@ -1,5 +1,5 @@
 {
-  "_note": "Ціни, яких немає на сайті клієнта, стоять як null — на сторінці показується «[ЦІНА]». Звірити перед запуском.",
+  "_note": "Ціни, яких немає на сайті клієнта, стоять як null — на сторінці показується «[ЦІНА]». Звірити перед запуском. У дріпів поле packs — варіанти пакування (кількість дріпів і ціна) з minelly.com.ua; перший показується за замовчуванням.",
   "heroFan": [
     {
       "name": "Мелена «Тонка»",
@@ -74,6 +74,20 @@
       "href": "/melena-kava"
     },
     {
+      "name": "Пірамідки",
+      "image": "piramidka-amo.jpg",
+      "alt": "Кава в пірамідках Minelly «Amo»",
+      "note": "Amo, Vero, Senso — заварюєте в чашці, як чай",
+      "href": "/kava-v-piramidkakh"
+    },
+    {
+      "name": "Без кофеїну",
+      "image": "dekaf.png",
+      "alt": "Дріп-кава без кофеїну Minelly MIX Декаф",
+      "note": "Дріпи, мікс смаків і зерно Колумбія Декаф",
+      "href": "/kava-bez-kofeyinu"
+    },
+    {
       "name": "Specialty",
       "image": "salvador.png",
       "alt": "Кава specialty Сальвадор Morazan",
@@ -129,36 +143,88 @@
   ],
   "drips": [
     {
-      "name": "Дріп-кава «Вишня»",
-      "image": "visnya.png",
-      "note": "100% арабіка середнього обсмаження",
-      "price": null,
+      "name": "Дріп-кава «Коста Ріка Тарразу»",
+      "image": "kosta-rika-tarrazu.jpg",
+      "note": "Висотна арабіка: цитрус і шоколад",
       "isNew": false,
-      "href": "/drip-kava-smakova"
+      "packs": [
+        {
+          "qty": 10,
+          "price": 331
+        },
+        {
+          "qty": 50,
+          "price": 1596
+        },
+        {
+          "qty": 200,
+          "price": 6156
+        }
+      ],
+      "href": "/drip-kava-tm-minelly-drip-quotcosta-rica-tarrazuquot"
     },
     {
-      "name": "Biscotti e Latte",
-      "image": "biskotti.png",
-      "note": "Ароматизована дріп-кава, 10 шт",
-      "price": 339,
-      "isNew": true,
-      "href": "/drip-kava-smakova"
+      "name": "Дріп-кава Crema",
+      "image": "drip-crema.jpg",
+      "note": "Купаж 60/40: лісовий горіх, чорний шоколад, какао",
+      "isNew": false,
+      "packs": [
+        {
+          "qty": 10,
+          "price": 265
+        },
+        {
+          "qty": 50,
+          "price": 1265
+        },
+        {
+          "qty": 200,
+          "price": 4830
+        }
+      ],
+      "href": "/drip-kava-tm-minelly-drip-quotcremaquot"
     },
     {
-      "name": "MIX Декаф",
-      "image": "dekaf.png",
-      "note": "14 дріпів, 7 смаків без кофеїну",
-      "price": 503,
+      "name": "Дріп-кава «Апельсин»",
+      "image": "drip-orange.jpg",
+      "note": "Ароматизована арабіка з соковитим цитрусом, без цукру",
       "isNew": false,
-      "href": "/drip-kava"
+      "packs": [
+        {
+          "qty": 10,
+          "price": 339
+        },
+        {
+          "qty": 50,
+          "price": 1639
+        },
+        {
+          "qty": 200,
+          "price": 6328
+        }
+      ],
+      "href": "/drip-kava-tm-minelly-drip-quotorangequot"
     },
     {
-      "name": "Дегустаційний бокс",
-      "image": "boks.png",
-      "note": "8 дріпів, 8 різних смаків — на подарунок",
-      "price": null,
+      "name": "Дріп-кава «Гватемала Антигуа»",
+      "image": "gvatemala-antigua.jpg",
+      "note": "Вулканічна арабіка: шоколад, чорнослив, прянощі",
       "isNew": false,
-      "href": "/drip-kava"
+      "packs": [
+        {
+          "qty": 10,
+          "price": 353
+        },
+        {
+          "qty": 50,
+          "price": 1710
+        },
+        {
+          "qty": 200,
+          "price": 6612
+        }
+      ],
+      "href": "/drip-kava-tm-minelly-drip-quotguatemala-antiguaquot"
     }
   ]
 }

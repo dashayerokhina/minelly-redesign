@@ -18,6 +18,18 @@
 
   --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
   --container: 1280px;
+  --bar-h: 64px; /* висота липкої смуги (StickyBar) */
+
+  /* Вертикальний ритм: один відступ між усіма блоками сторінки
+     і такий самий внутрішній відступ у темних блоках на всю ширину. */
+  --space-section: 112px;
+}
+
+@media (max-width: 720px) {
+  :root {
+    --bar-h: 56px;
+    --space-section: 80px;
+  }
 }
 
 *,
@@ -29,6 +41,7 @@
 html {
   -webkit-text-size-adjust: 100%;
   scroll-behavior: smooth;
+  scroll-padding-top: var(--bar-h); /* якорі не ховаються під липкою смугою */
 }
 
 body {
@@ -50,8 +63,10 @@ a {
   color: inherit;
 }
 
+/* Посилання при наведенні не змінюють колір (синій не з нашої палітри для тексту):
+   текстові — показують підкреслення, кнопки й картки — мають власні ховери. */
 a:hover {
-  color: var(--blue);
+  color: inherit;
 }
 
 button {
@@ -203,11 +218,19 @@ button {
 .text-link {
   font-weight: 700;
   font-size: 17px;
+  text-decoration-thickness: 1.5px;
   text-underline-offset: 5px;
+  transition: text-underline-offset 0.2s var(--ease-out), text-decoration-thickness 0.2s;
+}
+
+/* ховер як у навігації: колір той самий, лінія товщає й підтягується до тексту */
+.text-link:hover {
+  text-decoration-thickness: 2.5px;
+  text-underline-offset: 3px;
 }
 
 .section {
-  padding-top: 112px;
+  padding-top: var(--space-section);
 }
 
 .visually-hidden {
@@ -217,12 +240,6 @@ button {
   overflow: hidden;
   clip: rect(0 0 0 0);
   white-space: nowrap;
-}
-
-@media (max-width: 720px) {
-  .section {
-    padding-top: 80px;
-  }
 }
 
 @media (prefers-reduced-motion: reduce) {

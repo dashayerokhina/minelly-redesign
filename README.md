@@ -18,7 +18,7 @@ npm run build    # статична збірка в dist/
 ## Структура
 
 - `src/pages/index.astro` — головна, збирає секції.
-- `src/components/` — секції: `Hero` (віяло пачок + рух за мишкою), `ProcessScene` (сцена з пачками на скролі), `Categories`, `Blends` (перемикач купажів), `Drips`, `Brew`, `About`, `Offer`, `Delivery`, `Footer`.
+- `src/components/` — секції: `Hero` (віяло пачок + рух за мишкою), `StickyBar` (липка смуга з навігацією й «Купити» після першого екрана), `Categories`, `Blends` (перемикач купажів), `Drips`, `Brew`, `About`, `Offer`, `Delivery`, `Footer`.
 - `src/data/products.json` — товари, купажі, віяло в hero. Ціна `null` показується як «[ЦІНА]».
 - `src/assets/products/` — пакшоти з minelly.com.ua (прозорі поля обрізані). Astro сам стискає їх у WebP.
 - `src/styles/global.css` — кольори (токени), шрифти Unbounded + Onest (fontsource, з кирилицею), кнопки.
@@ -26,7 +26,8 @@ npm run build    # статична збірка в dist/
 ## Анімації
 
 - Віяло в hero, поява заголовка й медалі — CSS keyframes; рух за мишкою — невеликий скрипт у `Hero.astro` (лише для миші).
-- Сцена з пачками й віяло під час скролу — CSS scroll-driven animations (`animation-timeline`). Chrome, Edge, новий Safari. В інших браузерах і з `prefers-reduced-motion` показується готова композиція без руху.
+- Віяло під час скролу — CSS scroll-driven animations (`animation-timeline`). Chrome, Edge, новий Safari. В інших браузерах і з `prefers-reduced-motion` віяло просто стоїть.
+- Ілюстрації в «Як заварити дріп» — inline SVG з CSS-анімацією, вимикаються з `prefers-reduced-motion`.
 
 ## Логотипи мереж
 

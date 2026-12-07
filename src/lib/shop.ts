@@ -11,8 +11,19 @@ export function shop(path = '/', content?: string): string {
 }
 
 export function price(value: number | null): string {
-  return value == null ? '[ЦІНА]' : `${value} грн`;
+  // 1596 → «1 596 грн» з нерозривними пробілами, щоб ціна не переносилась
+  return value == null ? '[ЦІНА]' : `${value.toLocaleString('uk-UA')}\u00a0грн`;
 }
+
+// Пункти головного меню як на minelly.com.ua — спільні для шапки й липкої смуги.
+export const NAV = [
+  { label: 'Каталог', href: '/catalog' },
+  { label: 'Акції', href: '/akciyi' },
+  { label: 'Оплата та доставка', href: '/dostavka-i-oplata' },
+  { label: 'Про нас', href: '/pro-nas' },
+  { label: 'Виробництво', href: '/virobnictvo' },
+  { label: 'Контакти', href: '/contacts' },
+];
 
 export const PHONE = '+380960888101';
 export const PHONE_LABEL = '+38 096 0-888-101';

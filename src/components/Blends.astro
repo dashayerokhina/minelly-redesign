@@ -166,9 +166,10 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
     color: var(--milk);
   }
 
+  /* Пачка й опис завжди поруч: перемкнув купаж — одразу бачиш опис, ціну й кнопку */
   .panel {
-    display: flex;
-    flex-wrap: wrap;
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
     gap: 20px;
     animation: panel-in 0.5s var(--ease-out);
   }
@@ -178,9 +179,8 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
   }
 
   .visual {
-    flex: 1 1 440px;
     min-width: 0;
-    min-height: 480px;
+    min-height: 0;
     border-radius: 32px;
     padding: 32px;
     display: flex;
@@ -196,7 +196,8 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
 
   .visual__img {
     width: auto;
-    max-height: 420px;
+    max-width: 100%;
+    max-height: 400px;
     filter: drop-shadow(0 30px 36px rgb(0 0 0 / 30%));
     animation: pack-in 0.7s var(--ease-out);
   }
@@ -217,7 +218,6 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
   }
 
   .info {
-    flex: 1 1 400px;
     min-width: 0;
     border: 1.5px solid var(--line);
     border-radius: 32px;
@@ -318,13 +318,48 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
     to { scale: 1 1; }
   }
 
+  @media (max-width: 1000px) {
+    .info {
+      padding: 32px;
+      gap: 22px;
+    }
+
+    .info__name {
+      font-size: 34px;
+    }
+
+    .info__desc {
+      font-size: 16px;
+    }
+  }
+
+  /* На телефоні — одна колонка, але пачка невисока, щоб опис і ціна були близько до перемикача */
   @media (max-width: 720px) {
+    .tabs {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 6px;
+    }
+
+    .tab {
+      min-height: 44px;
+      padding: 0 4px;
+      font-size: 15px;
+    }
+
+    .panel {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+
     .visual {
-      min-height: 340px;
+      padding: 20px;
+      border-radius: 28px;
     }
 
     .visual__img {
-      max-height: 290px;
+      max-height: 220px;
     }
 
     .info {
