@@ -1,0 +1,1 @@
+import{o as e}from"./cart.B8KYll1G.js";try{let t=JSON.parse(sessionStorage.getItem(`minelly-demo-order`)||``);t?.num&&(document.querySelector(`[data-order]`).textContent=`№ ${t.num} · ${e(t.sum)}`),t?.gift&&(document.querySelector(`[data-gift]`).hidden=!1)}catch{}
