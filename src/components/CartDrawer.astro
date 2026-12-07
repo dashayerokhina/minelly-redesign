@@ -1,0 +1,562 @@
+---
+// Міні-кошик: висувається збоку після «Купити», сторінка лишається на місці.
+import CartCatalog from './CartCatalog.astro';
+
+const checkout = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/checkout`;
+---
+
+<CartCatalog />
+
+<div class="cart" data-cart hidden>
+  <div class="cart__shade" data-cart-close></div>
+  <aside class="cart__panel" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+    <div class="cart__head">
+      <h2 class="display cart__title" id="cart-title">Кошик</h2>
+      <button type="button" class="cart__x" data-cart-close aria-label="Закрити кошик">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"></path></svg>
+      </button>
+    </div>
+    <div class="cart__body" data-cart-body></div>
+    <div class="cart__foot" data-cart-foot>
+      <div class="cart__sum"><span>Разом</span><strong class="display" data-cart-total></strong></div>
+      <a href={checkout} class="btn btn--ink btn--lg cart__go">Оформити замовлення <span aria-hidden="true">→</span></a>
+    </div>
+  </aside>
+</div>
+
+<script>
+  import { read, add, update, setNewClient, units, total, money, catalog, esc, onChange, GRINDS, FREE_FROM } from '../lib/cart';
+
+  const root = document.querySelector<HTMLElement>('[data-cart]')!;
+  const panel = root.querySelector<HTMLElement>('.cart__panel')!;
+  const body = root.querySelector<HTMLElement>('[data-cart-body]')!;
+  const foot = root.querySelector<HTMLElement>('[data-cart-foot]')!;
+  const totalEl = root.querySelector<HTMLElement>('[data-cart-total]')!;
+  const title = root.querySelector<HTMLElement>('#cart-title')!;
+  const cat = catalog();
+  let opener: HTMLElement | null = null;
+
+  const render = () => {
+    const s = read();
+    const n = units(s);
+    title.textContent = n ? `Кошик · ${n}` : 'Кошик';
+    document.querySelectorAll<HTMLElement>('[data-cart-count]').forEach((el) => {
+      el.textContent = String(n);
+      el.hidden = n === 0;
+    });
+
+    if (!n) {
+      body.innerHTML = `<div class="cart__empty"><p class="display">Тут поки порожньо</p><p>Оберіть дріпи чи купаж — і повертайтесь.</p></div>`;
+      foot.hidden = true;
+      return;
+    }
+    foot.hidden = false;
+    totalEl.textContent = money(total(s, cat));
+
+    const left = Math.max(0, FREE_FROM - n);
+    const ship = left
+      ? `<p>Додайте ще <b>${left} ${left === 1 ? 'одиницю' : 'одиниці'}</b> — доставка безкоштовна</p>`
+      : `<p>Доставка <b>безкоштовна</b> — у кошику вже ${n} одиниці</p>`;
+    const progress = Math.min(100, (n / FREE_FROM) * 100);
+
+    const lines = s.lines
+      .map((l) => {
+        const it = cat[l.id];
+        if (!it) return '';
+        const v = it.variants[l.variant];
+        const grind = it.grindable
+          ? `<div class="line__grind-label">Помел</div><div class="line__grind" role="radiogroup" aria-label="Помел: ${esc(it.name)}">${GRINDS.map(
+              (g) => `<button type="button" class="chip${g === l.grind ? ' is-on' : ''}" role="radio" aria-checked="${g === l.grind}" data-grind="${g}" data-key="${l.key}">${g}</button>`,
+            ).join('')}</div>`
+          : '';
+        return `<div class="line">
+          <div class="line__img"><img src="${it.img}" alt="" width="96" height="96" /></div>
+          <div class="line__info">
+            <div class="line__top"><h3>${esc(it.name)}</h3>
+              <button type="button" class="line__del" data-del="${l.key}" aria-label="Видалити: ${esc(it.name)}"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 12a2 2 0 0 0 2 2h6a2 2 0 0 0 2-2l1-12M9 7V4h6v3"></path></svg></button>
+            </div>
+            <div class="line__variant">${esc(v.label)}</div>
+            ${grind}
+            <div class="line__row">
+              <span class="stepper">
+                <button type="button" data-step="-1" data-key="${l.key}" aria-label="Менше">−</button>
+                <span aria-live="polite">${l.qty}</span>
+                <button type="button" data-step="1" data-key="${l.key}" aria-label="Більше">+</button>
+              </span>
+              <b class="display line__price">${money(v.price * l.qty)}</b>
+            </div>
+          </div>
+        </div>`;
+      })
+      .join('');
+
+    // Допродаж: дріпи, яких ще немає в кошику
+    const inCart = new Set(s.lines.map((l) => l.id));
+    const ups = Object.values(cat)
+      .filter((it) => it.id.startsWith('drip-') && !inCart.has(it.id))
+      .slice(0, 2)
+      .map(
+        (it) => `<button type="button" class="up" data-up="${it.id}" aria-label="Додати: ${esc(it.name)}">
+          <img src="${it.img}" alt="" width="52" height="52" />
+          <span class="up__text">${esc(it.name.replace('Дріп-кава ', 'Дріп '))}<span>${esc(it.variants[0].label)} · ${money(it.variants[0].price)}</span></span>
+          <span class="up__plus" aria-hidden="true">+</span></button>`,
+      )
+      .join('');
+
+    body.innerHTML = `
+      <div class="ship">${ship}<div class="ship__bar"><i style="width:${progress}%"></i></div></div>
+      ${lines}
+      <label class="gift"><input type="checkbox" data-new-client ${s.newClient ? 'checked' : ''} /><span>Я новий клієнт — 100 г кави в подарунок</span></label>
+      ${ups ? `<div class="ups"><h4>${left ? 'Додайте другу одиницю — і доставка безкоштовна' : 'Може, ще щось?'}</h4><div class="ups__list">${ups}</div></div>` : ''}`;
+  };
+
+  const open = (from?: HTMLElement | null) => {
+    opener = from ?? (document.activeElement as HTMLElement);
+    render();
+    root.hidden = false;
+    document.documentElement.classList.add('cart-open');
+    requestAnimationFrame(() => root.classList.add('is-open'));
+    panel.focus();
+  };
+
+  const close = () => {
+    root.classList.remove('is-open');
+    document.documentElement.classList.remove('cart-open');
+    setTimeout(() => (root.hidden = true), 300);
+    opener?.focus();
+  };
+
+  // Кнопки «Купити» на сторінці: data-add="<id>", для дріпів варіант — з обраного перемикача
+  document.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    const buy = t.closest<HTMLElement>('[data-add]');
+    if (buy) {
+      e.preventDefault();
+      const item = cat[buy.dataset.add!];
+      const group = buy.dataset.packGroup;
+      const picked = group ? document.querySelector<HTMLInputElement>(`input[name="${group}"]:checked`) : null;
+      if (item) add(item, picked ? Number(picked.value) : 0);
+      open(buy);
+      return;
+    }
+    if (t.closest('[data-cart-open]')) {
+      e.preventDefault();
+      open(t.closest<HTMLElement>('[data-cart-open]'));
+    }
+  });
+
+  root.addEventListener('click', (e) => {
+    const t = e.target as HTMLElement;
+    if (t.closest('[data-cart-close]')) return close();
+    const step = t.closest<HTMLElement>('[data-step]');
+    if (step) {
+      const line = read().lines.find((l) => l.key === step.dataset.key);
+      if (line) update(line.key, { qty: line.qty + Number(step.dataset.step) });
+      return;
+    }
+    const del = t.closest<HTMLElement>('[data-del]');
+    if (del) return update(del.dataset.del!, { qty: 0 });
+    const grind = t.closest<HTMLElement>('[data-grind]');
+    if (grind) return update(grind.dataset.key!, { grind: grind.dataset.grind });
+    const up = t.closest<HTMLElement>('[data-up]');
+    if (up && cat[up.dataset.up!]) add(cat[up.dataset.up!]);
+  });
+
+  root.addEventListener('change', (e) => {
+    const t = e.target as HTMLInputElement;
+    if (t.matches('[data-new-client]')) setNewClient(t.checked);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !root.hidden) close();
+  });
+
+  onChange(render);
+  render();
+</script>
+
+<style>
+  .cart {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+  }
+
+  .cart__shade {
+    position: absolute;
+    inset: 0;
+    background: rgb(42 22 8 / 40%);
+    opacity: 0;
+    transition: opacity 0.3s;
+  }
+
+  .cart__panel {
+    position: absolute;
+    top: 0;
+    right: 0;
+    bottom: 0;
+    width: min(480px, 100%);
+    background: var(--milk);
+    display: flex;
+    flex-direction: column;
+    box-shadow: -30px 0 60px rgb(42 22 8 / 25%);
+    translate: 100% 0;
+    transition: translate 0.35s var(--ease-out);
+    outline: none;
+  }
+
+  .cart.is-open .cart__shade {
+    opacity: 1;
+  }
+
+  .cart.is-open .cart__panel {
+    translate: 0 0;
+  }
+
+  :global(html.cart-open) {
+    overflow: hidden;
+  }
+
+  .cart__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 24px 28px 16px;
+  }
+
+  .cart__title {
+    font-size: 24px;
+  }
+
+  .cart__x {
+    width: 44px;
+    height: 44px;
+    padding: 0;
+    border-radius: 50%;
+    border: 1.5px solid var(--line);
+    background: transparent;
+    color: var(--ink);
+    display: grid;
+    place-items: center;
+  }
+
+  .cart__x:hover {
+    background: var(--ink);
+    color: var(--yellow);
+    border-color: var(--ink);
+  }
+
+  .cart__body {
+    flex: 1;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 4px 28px 24px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .cart__foot {
+    padding: 18px 28px 24px;
+    border-top: 1.5px solid var(--line);
+  }
+
+  .cart__sum {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    margin-bottom: 14px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .cart__sum strong {
+    font-size: 24px;
+    color: var(--ink);
+  }
+
+  .cart__go {
+    width: 100%;
+  }
+
+  .cart :global(.cart__empty) {
+    margin: auto 0;
+    text-align: center;
+    color: var(--muted);
+  }
+
+  .cart :global(.cart__empty .display) {
+    font-size: 22px;
+    color: var(--ink);
+    margin-bottom: 8px;
+  }
+
+  .cart :global(.ship) {
+    padding: 14px 16px;
+    border-radius: 18px;
+    border: 1.5px solid var(--line);
+    background: #fff;
+  }
+
+  .cart :global(.ship p) {
+    margin: 0 0 10px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .cart :global(.ship b) {
+    background: var(--yellow);
+    padding: 0 6px;
+    border-radius: 6px;
+  }
+
+  .cart :global(.ship__bar) {
+    height: 8px;
+    border-radius: 99px;
+    background: var(--sand);
+    overflow: hidden;
+  }
+
+  .cart :global(.ship__bar i) {
+    display: block;
+    height: 100%;
+    background: var(--yellow);
+    border-radius: 99px;
+    transition: width 0.4s var(--ease-out);
+  }
+
+  .cart :global(.line) {
+    display: grid;
+    grid-template-columns: 88px 1fr;
+    gap: 14px;
+    padding-bottom: 18px;
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .cart :global(.line__img) {
+    width: 88px;
+    height: 88px;
+    border-radius: 16px;
+    background: #fff;
+    display: grid;
+    place-items: center;
+    overflow: hidden;
+  }
+
+  .cart :global(.line__img img) {
+    max-width: 86%;
+    max-height: 86%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+  }
+
+  .cart :global(.line__top) {
+    display: flex;
+    gap: 8px;
+    align-items: flex-start;
+    justify-content: space-between;
+  }
+
+  .cart :global(.line h3) {
+    margin: 0;
+    font-size: 15px;
+    line-height: 1.3;
+  }
+
+  .cart :global(.line__del) {
+    flex: none;
+    width: 32px;
+    height: 32px;
+    margin: -4px -6px 0 0;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--muted);
+    display: grid;
+    place-items: center;
+  }
+
+  .cart :global(.line__del:hover) {
+    background: var(--sand);
+    color: var(--ink);
+  }
+
+  .cart :global(.line__variant) {
+    margin-top: 2px;
+    font-size: 14px;
+    color: var(--muted);
+  }
+
+  .cart :global(.line__grind-label) {
+    margin: 10px 0 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .cart :global(.line__grind) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .cart :global(.chip) {
+    padding: 6px 11px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  .cart :global(.chip:hover) {
+    border-color: var(--ink);
+  }
+
+  .cart :global(.chip.is-on) {
+    background: var(--ink);
+    border-color: var(--ink);
+    color: var(--milk);
+  }
+
+  .cart :global(.line__row) {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+  }
+
+  .cart :global(.line__price) {
+    font-size: 17px;
+  }
+
+  .cart :global(.stepper) {
+    display: inline-flex;
+    align-items: center;
+    height: 40px;
+    border: 1.5px solid var(--line);
+    border-radius: 999px;
+  }
+
+  .cart :global(.stepper button) {
+    width: 38px;
+    height: 100%;
+    padding: 0;
+    border: 0;
+    border-radius: 999px;
+    background: transparent;
+    color: var(--ink);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  .cart :global(.stepper button:hover) {
+    background: var(--sand);
+  }
+
+  .cart :global(.stepper span) {
+    min-width: 24px;
+    text-align: center;
+    font-weight: 700;
+  }
+
+  .cart :global(.gift) {
+    display: flex;
+    gap: 12px;
+    align-items: center;
+    padding: 14px 16px;
+    border-radius: 16px;
+    background: var(--sand);
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .cart :global(.gift input) {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--ink);
+    flex: none;
+  }
+
+  .cart :global(.ups h4) {
+    margin: 0 0 10px;
+    font-size: 15px;
+  }
+
+  .cart :global(.ups__list) {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+
+  .cart :global(.up) {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+    padding: 10px;
+    border: 1.5px solid var(--line);
+    border-radius: 16px;
+    background: #fff;
+    color: var(--ink);
+    text-align: left;
+  }
+
+  .cart :global(.up:hover) {
+    border-color: var(--ink);
+  }
+
+  .cart :global(.up img) {
+    width: 48px;
+    height: 48px;
+    object-fit: contain;
+    flex: none;
+  }
+
+  .cart :global(.up__text) {
+    flex: 1;
+    font-size: 13px;
+    font-weight: 600;
+    line-height: 1.25;
+  }
+
+  .cart :global(.up__text span) {
+    display: block;
+    color: var(--muted);
+    font-weight: 500;
+  }
+
+  .cart :global(.up__plus) {
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+  }
+
+  @media (max-width: 520px) {
+    .cart__head,
+    .cart__body,
+    .cart__foot {
+      padding-inline: 18px;
+    }
+
+    .cart :global(.ups__list) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cart__panel,
+    .cart__shade {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,136 @@
+---
+// «Дякуємо»: що буде далі, подарунок, кабінет і Telegram. Демо — дані з sessionStorage.
+import Base from '../layouts/Base.astro';
+import CheckoutHeader from '../components/CheckoutHeader.astro';
+import { shop } from '../lib/shop';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<Base title="Дякуємо за замовлення — Minelly" description="Замовлення прийнято — концепт редизайну Minelly.">
+  <CheckoutHeader />
+  <main class="container done">
+    <div class="done__ok" aria-hidden="true">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg>
+    </div>
+    <h1 class="display done__title">Дякуємо! Замовлення прийнято</h1>
+    <p class="done__num" data-order>Замовлення прийнято</p>
+
+    <ol class="next">
+      <li><span>1</span>Менеджер зателефонує або напише, щоб підтвердити замовлення</li>
+      <li><span>2</span>Після відправлення номер ТТН прийде в SMS</li>
+      <li data-gift hidden><span>3</span>Подарунок 100 г кави вже в замовленні</li>
+    </ol>
+
+    <div class="done__actions">
+      <a href={shop('/login', 'thanks')} class="btn btn--ink btn--lg">Створити кабінет в 1 клік</a>
+      <a href="https://t.me/+60DD2oOu4k5iOTUy" class="btn btn--outline btn--lg" target="_blank" rel="noopener">Наш Telegram-канал</a>
+    </div>
+    <a href={`${base}/`} class="text-link done__home">Повернутися на головну</a>
+  </main>
+</Base>
+
+<script>
+  import { money } from '../lib/cart';
+
+  try {
+    const o = JSON.parse(sessionStorage.getItem('minelly-demo-order') || '');
+    if (o?.num) document.querySelector('[data-order]')!.textContent = `№ ${o.num} · ${money(o.sum)}`;
+    if (o?.gift) document.querySelector<HTMLElement>('[data-gift]')!.hidden = false;
+  } catch {}
+</script>
+
+<style>
+  .done {
+    max-width: 640px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 16px;
+    padding-block: 72px 112px;
+  }
+
+  .done__ok {
+    width: 96px;
+    height: 96px;
+    border-radius: 50%;
+    background: var(--yellow);
+    display: grid;
+    place-items: center;
+  }
+
+  .done__title {
+    margin-top: 8px;
+    font-size: clamp(28px, 4vw, 44px);
+    line-height: 1.1;
+  }
+
+  .done__num {
+    margin: 0;
+    color: var(--muted);
+    font-size: 17px;
+  }
+
+  .next {
+    list-style: none;
+    margin: 16px 0 0;
+    padding: 20px 24px;
+    width: 100%;
+    border: 1.5px solid var(--line);
+    border-radius: 24px;
+    background: #fff;
+    text-align: left;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .next li {
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+    line-height: 1.45;
+  }
+
+  .next li[hidden] {
+    display: none;
+  }
+
+  .next span {
+    flex: none;
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--ink);
+    color: var(--yellow);
+    display: grid;
+    place-items: center;
+    font-size: 13px;
+    font-weight: 800;
+  }
+
+  .done__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+    margin-top: 16px;
+  }
+
+  .done__home {
+    margin-top: 12px;
+    font-size: 15px;
+  }
+
+  @media (max-width: 520px) {
+    .done {
+      padding-top: 48px;
+    }
+
+    .done__actions,
+    .done__actions .btn {
+      width: 100%;
+    }
+  }
+</style>

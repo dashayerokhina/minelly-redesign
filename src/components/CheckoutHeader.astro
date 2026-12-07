@@ -1,0 +1,107 @@
+---
+// Спрощена шапка для оформлення: без меню, щоб нічого не відволікало від замовлення.
+import { Image } from 'astro:assets';
+import logo from '../assets/logo.svg';
+import { PHONE, PHONE_LABEL } from '../lib/shop';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+
+<header class="ch">
+  <div class="container ch__inner">
+    <a href={`${base}/`} class="ch__logo" aria-label="Minelly, на головну">
+      <Image src={logo} alt="" height={46} />
+    </a>
+    <span class="ch__concept">Концепт редизайну</span>
+    <div class="ch__right">
+      <span class="ch__safe">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="5" y="11" width="14" height="10" rx="2"></rect><path d="M8 11V8a4 4 0 0 1 8 0v3"></path></svg>
+        Безпечне оформлення
+      </span>
+      <a href={`tel:${PHONE}`} class="ch__phone">{PHONE_LABEL}</a>
+    </div>
+  </div>
+</header>
+
+<style>
+  .ch {
+    border-bottom: 1.5px solid var(--line);
+  }
+
+  .ch__inner {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+    height: 80px;
+  }
+
+  .ch__logo {
+    display: flex;
+  }
+
+  .ch__logo img {
+    height: 46px;
+    width: auto;
+  }
+
+  .ch__concept {
+    padding: 2px 10px;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  .ch__right {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  .ch__safe {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    color: var(--muted);
+  }
+
+  .ch__phone {
+    text-decoration: none;
+  }
+
+  .ch__phone:hover {
+    color: var(--ink);
+    text-decoration: underline;
+    text-underline-offset: 5px;
+  }
+
+  @media (max-width: 720px) {
+    .ch__inner {
+      height: 64px;
+    }
+
+    .ch__logo img {
+      height: 38px;
+    }
+
+    .ch__safe {
+      display: none;
+    }
+
+    .ch__right {
+      font-size: 14px;
+    }
+  }
+
+  @media (max-width: 420px) {
+    .ch__concept {
+      display: none;
+    }
+  }
+</style>

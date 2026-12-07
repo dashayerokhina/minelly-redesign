@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import data from '../data/products.json';
-import { shop, price, productImage } from '../lib/shop';
+import { price, productImage } from '../lib/shop';
 
 const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.image) : null }));
 ---
@@ -81,9 +81,9 @@ const blends = data.blends.map((b) => ({ ...b, img: b.image ? productImage(b.ima
             <span>
               <b class="display buy__price">{price(b.price)}</b> · {b.priceNote}
             </span>
-            <a href={shop(b.href, `blend-${b.name.toLowerCase()}`)} class="btn btn--ink">
+            <button type="button" class="btn btn--ink" data-add={`blend-${b.name.toLowerCase()}`}>
               Купити {b.name}
-            </a>
+            </button>
           </div>
         </div>
       </div>

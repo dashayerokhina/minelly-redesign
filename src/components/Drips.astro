@@ -48,9 +48,9 @@ const drips = data.drips as Drip[];
             ) : (
               <span class="display item__price">{price(d.price ?? null)}</span>
             )}
-            <a href={shop(d.href, 'drips')} class="btn btn--outline" aria-label={`Купити: ${d.name}`}>
+            <button type="button" class="btn btn--outline" data-add={`drip-${n}`} data-pack-group={`pack-${n}`} aria-label={`Купити: ${d.name}`}>
               Купити
-            </a>
+            </button>
           </div>
         </article>
       ))
